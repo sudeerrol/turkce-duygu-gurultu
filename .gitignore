@@ -1,0 +1,29 @@
+# Sanal ortamlar
+venv/
+.venv/
+env/
+
+# Önbellekler
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# Veri ve model dosyaları (komutlarla deterministik olarak yeniden üretilir)
+data/
+models/
+*.joblib
+*.safetensors
+*.bin
+*.pt
+*.zip
+
+# Gizli bilgiler
+.env
+
+# Sistem dosyaları
+.DS_Store
+Thumbs.db
