@@ -72,6 +72,9 @@ Adımlar ayrı ayrı da çalıştırılabilir:
 | `python main.py classical` | Ön işleme ablasyonu, 5-katlı CV (χ²/MI dahil), test değerlendirmesi, gürültü dayanıklılığı | `results/classical/`, `results/predictions/`, `models/classical/` |
 | `python main.py llm` | Claude API ile zero-shot ve few-shot sınıflandırma, gürültü dayanıklılığı | `results/llm/`, `results/predictions/` |
 | `python main.py berturk` | BERTurk ince ayarı (3 epoch, en iyi epoch doğrulama Macro-F1'ine göre), test, gürültü dayanıklılığı. `--cv` ile 5-katlı CV | `results/berturk/`, `results/predictions/`, `models/berturk/` |
+| `python main.py compare` | Klasik / BERTurk / LLM tahminlerini aynı örneklerde karşılaştırır: McNemar + Holm, bootstrap güven aralığı, gürültü düşüşü grafiği | `results/karsilastirma/` |
+| `python main.py ironi` | Eşleştirilmiş ironik/samimi cümle setinde kayıtlı bütün modeller (`--llm` ile Claude da) | `results/ironi/` |
+| `python main.py ttc` | Ek görev: TTC-3600 haber konu sınıflandırma (MNB / BNB / LinearSVC, χ² / MI) | `results/ttc/` |
 
 BERTurk adımı:
 
@@ -94,6 +97,17 @@ python main.py llm --model claude-haiku-5-5   # Daha ucuz model ile
 - Yanıtlar `data/llm_cache.jsonl` dosyasında önbelleklenir: komut yarıda kalırsa ya da yeniden çalıştırılırsa aynı metinler için tekrar ücret ödenmez.
 - Kullanılan token sayıları `results/llm/test_ozet.csv` içine yazılır.
 
+Karşılaştırma ve ironi adımları, önceki adımların kaydettiği tahminleri ve modelleri kullanır. Bu yüzden en sona çalıştırılır:
+
+```bash
+python main.py compare
+python main.py ironi                  # klasik modeller + (varsa) BERTurk
+python main.py ironi --llm            # Claude da dahil (120 API isteği)
+```
+
+- **compare:** LLM test kümesinin alt örnekleminde değerlendirildiği için iki tablo üretilir: tam test kümesi (klasik + BERTurk) ve LLM'in değerlendirildiği id'ler (bütün modeller). Bütün model çiftleri için kesin McNemar testi ve Holm düzeltmesi; her ailenin en iyi modelleri arasında Macro-F1 farkı için eşleştirilmiş bootstrap %95 güven aralığı.
+- **ironi:** `resources/ironi_test.csv`, ekip tarafından hazırlanan 30 cümle çiftidir. Her çiftte aynı olumlu açılış ("Harika, …", "Süper hizmet, …") bir kez ironik (gerçek duygu olumsuz), bir kez samimi (gerçek duygu olumlu) bir cümlede geçer. Yüzeydeki olumlu kelimelere dayanan bir model samimi cümleleri bilir, ironik olanlarda yanılır; `fark_samimi_eksi_ironik` sütunu bu bağımlılığı ölçer. LLM talimatı ironiye dikkat etmesini açıkça söyler; bu, sonuçlar yorumlanırken göz önünde bulundurulmalıdır.
+
 > Raporlanan BERTurk sonuçları Kaggle'ın ücretsiz T4 GPU'sunda `notebooks/02_berturk_gpu.ipynb` ile, bu repodaki aynı `python main.py berturk --cv` komutu çalıştırılarak üretilmiştir. Bölünmenin aynı olduğu `results/data/veri_ozeti.json` içindeki `test_md5` değeriyle doğrulanabilir.
 
 İnternet erişimi yoksa veri seti `text,label` kolonlu bir CSV olarak verilebilir:
@@ -113,7 +127,8 @@ pytest -q
 
 - **Duygu analizi:** [`winvoker/turkish-sentiment-analysis-dataset`](https://huggingface.co/datasets/winvoker/turkish-sentiment-analysis-dataset), `prepare` adımında otomatik indirilir. Sınıf başına 10.000 örnek dengeli seçilir, %80 eğitim (5 katman) / %20 test olarak bölünür (seed = 42).
   - **Bilinen sınırlılık:** bu sette nötr cümleler Vikipedi'den alınmıştır. Bunun yarattığı alan farkı raporda tartışılmaktadır.
-- **Konu sınıflandırma (ek görev):** TTC-3600 (6 kategori × 600 haber).
+- **Konu sınıflandırma (ek görev):** TTC-3600 (Kılınç ve ark., 2017; 6 kategori × 600 haber, CC BY 4.0). `ttc` adımı, veri setinin yazarlarının [SourceForge sayfasından](https://sourceforge.net/projects/ttc-3600/) "Original" sürümünü indirir. Bu sürüm ham metin değil, önceden hesaplanmış 7.507 kelimelik bir ağırlık matrisidir (ARFF). Bu yüzden bu görevde yalnızca klasik modeller karşılaştırılır. İnternet yoksa: `python main.py ttc --ttc-file Original.arff`.
+- **İroni test seti:** `resources/ironi_test.csv` (60 cümle, repoda).
 
 Veri ve model dosyaları boyutları nedeniyle repoya eklenmez (`.gitignore`). Yukarıdaki komutlarla deterministik olarak yeniden üretilir.
 
@@ -132,7 +147,9 @@ src/trsent/
   evaluate.py              Macro/Micro-F1, sınıf bazlı metrikler, McNemar + Holm, bootstrap GA, confusion matrix
   config.py                Göreli yollar ve deney ayarları
   cli.py                   main.py komutları
-  experiments/             Deney adımları (prepare, classical_exp, berturk_exp, llm_exp)
+  experiments/             Deney adımları (prepare, classical_exp, berturk_exp, llm_exp,
+                           compare_exp, irony_exp, ttc_exp)
+resources/                 İroni test seti (ironi_test.csv)
 notebooks/                 GPU gerektiren adımlar için Kaggle notebook'ları (yalnızca main.py'yi çağırır)
 results/                   Deney çıktıları (CSV, PNG): raporlanan sayılar buradadır
 reports/                   Teknik proje raporu
@@ -141,4 +158,18 @@ tests/                     Birim testleri
 
 ## 6. Sonuçlar
 
-_(Deneyler tamamlandıkça güncellenecek.)_
+_(Duygu analizi deneyleri tamamlandıkça güncellenecek.)_
+
+### TTC-3600 konu sınıflandırma (ek görev)
+
+Her model için 5-katlı CV'de en iyi ayar seçildi, %20'lik test kümesinde değerlendirildi (`results/ttc/`).
+
+| Model | Özellik seçimi | CV Macro-F1 | Test Macro-F1 |
+|---|---|---|---|
+| LinearSVC | yok (7.507 kelime) | 0.920 ± 0.006 | **0.938** |
+| Multinomial NB | yok (7.507 kelime) | 0.919 ± 0.008 | 0.922 |
+| Bernoulli NB | χ², k = 1.000 | 0.879 ± 0.012 | 0.867 |
+
+- En zor ayrılan kategoriler ekonomi ve teknolojidir (LinearSVC duyarlılığı 0.91 ve 0.90); en kolayı siyasettir (0.97). Bkz. `results/ttc/confusion.png`.
+- χ² ve MI ile özellik sayısını azaltmak MNB ve LinearSVC'de sonucu iyileştirmedi. Yalnızca, kelimenin geçip geçmediğine bakan Bernoulli NB'de yardımcı oldu (k = 1.000).
+- Kategorilerin ayırt edici kelimeleri `results/ttc/ayirt_edici_ozellikler.json` dosyasındadır (örneğin spor: futbol, transfer, lig, taraftar).
