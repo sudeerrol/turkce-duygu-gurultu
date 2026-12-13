@@ -1,0 +1,14 @@
+{
+  "n_belge": 3600,
+  "n_ozellik": 7507,
+  "n_train": 2880,
+  "n_test": 720,
+  "sinif_sayilari": {
+    "ekonomi": 600,
+    "kultursanat": 600,
+    "saglik": 600,
+    "siyaset": 600,
+    "spor": 600,
+    "teknoloji": 600
+  }
+}

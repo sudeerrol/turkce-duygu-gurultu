@@ -5,6 +5,7 @@ Adımlar:
   classical   Klasik modeller: ablasyon, 5-katlı CV, test, gürültü dayanıklılığı
   berturk     BERTurk ince ayarı + test + gürültü dayanıklılığı (GPU önerilir)
   llm         Claude API ile zero-shot / few-shot sınıflandırma (.env içinde ANTHROPIC_API_KEY)
+  ttc         Ek görev: TTC-3600 haber konu sınıflandırma (klasik modeller)
   all         prepare + classical
   predict     Tek bir metin için tahmin (eğitilmiş klasik model ile)
 """
@@ -53,6 +54,11 @@ def build_parser() -> argparse.ArgumentParser:
     lp.add_argument("--k-shot", type=int, default=None, help="Few-shot için sınıf başına örnek (varsayılan 3)")
     lp.add_argument("--workers", type=int, default=None, help="Eşzamanlı istek sayısı (varsayılan 8)")
     lp.add_argument("--no-noise", action="store_true", help="Gürültülü test setini atla (maliyeti azaltır)")
+    tp = sub.add_parser("ttc", help="TTC-3600 konu sınıflandırma (veri SourceForge'dan indirilir)")
+    tp.add_argument("--root", default="."); tp.add_argument("--quick", action="store_true")
+    tp.add_argument("--seed", type=int, default=42)
+    tp.add_argument("--ttc-file", default=None, help="İnternet yoksa: yerel Original.arff yolu")
+    tp.add_argument("--ttc-names", default=None, help="İsteğe bağlı: özellik adları (Original.txt)")
     pr = sub.add_parser("predict", help="Tek metin tahmini")
     pr.add_argument("text"); pr.add_argument("--root", default=".")
     pr.add_argument("--model", default="SVC_wordchar")
@@ -80,6 +86,11 @@ def main(argv=None) -> int:
         return 0
 
     cfg = ExpConfig(seed=args.seed, quick=args.quick)
+    if args.cmd == "ttc":
+        from .experiments import ttc_exp
+        ttc_exp.run(cfg, paths, args.ttc_file, args.ttc_names)
+        logging.info("Bitti. Sonuçlar: %s", paths.results / "ttc")
+        return 0
     if args.n_per_class:
         cfg.n_per_class = args.n_per_class
     t0 = time.time()
