@@ -26,14 +26,14 @@ Ardından her modelin yazım hatası, Türkçe karakter kaybı (ş→s, ğ→g�
 - **Python 3.10 veya üzeri** (3.10 – 3.13 ile test edildi)
 - İnternet bağlantısı (veri seti Hugging Face'ten indirilir)
 - Ek bir sistem kütüphanesi gerekmez. Klasik model deneyleri yalnızca CPU ile çalışır.
-- BERTurk ve LLM adımları için **NVIDIA GPU önerilir**. Bu adımların raporlanan sonuçları `results/` klasöründe hazır bulunur; GPU olmadan `--quick` modunda CPU'da da çalışır.
+- BERTurk adımı için **NVIDIA GPU önerilir** (Kaggle notebook'u hazır). GPU olmadan `--quick` modunda CPU'da da çalışır. Raporlanan sonuçlar `results/` klasörüne yazılır ve repoya eklenir; değerlendirici bunları yeniden eğitmeden görebilir.
 - LLM adımı için bir **Anthropic API anahtarı** gerekir (ücretlidir; diğer adımlar anahtarsız çalışır).
 - `torch` CPU sürümü `requirements.txt` ile kurulur. GPU kullanılacaksa CUDA'lı sürüm için: https://pytorch.org/get-started/locally/
 
 ## 2. Kurulum
 
 ```bash
-git clone <REPO_URL>
+git clone https://github.com/sudeerrol/turkce-duygu-gurultu.git
 cd turkce-duygu-gurultu
 
 # Sanal ortam
@@ -74,6 +74,8 @@ Adımlar ayrı ayrı da çalıştırılabilir:
 | `python main.py berturk` | BERTurk ince ayarı (3 epoch, en iyi epoch doğrulama Macro-F1'ine göre), test, gürültü dayanıklılığı. `--cv` ile 5-katlı CV | `results/berturk/`, `results/predictions/`, `models/berturk/` |
 | `python main.py compare` | Klasik / BERTurk / LLM tahminlerini aynı örneklerde karşılaştırır: McNemar + Holm, bootstrap güven aralığı, gürültü düşüşü grafiği | `results/karsilastirma/` |
 | `python main.py ironi` | Eşleştirilmiş ironik/samimi cümle setinde kayıtlı bütün modeller (`--llm` ile Claude da) | `results/ironi/` |
+| `python main.py report` | `results/` altındaki çıktılardan bütün sonuç tablolarını üretir | `reports/sonuclar.md` |
+| `python main.py demo` | Tarayıcıda demo arayüzü (Gradio): metni bütün modellerle sınıflandırır, gürültü ekleyip karşılaştırır | http://127.0.0.1:7860 |
 | `python main.py ttc` | Ek görev: TTC-3600 haber konu sınıflandırma (MNB / BNB / LinearSVC, χ² / MI) | `results/ttc/` |
 
 BERTurk adımı:
@@ -110,6 +112,27 @@ python main.py ironi --llm            # Claude da dahil (120 API isteği)
 
 > Raporlanan BERTurk sonuçları Kaggle'ın ücretsiz T4 GPU'sunda `notebooks/02_berturk_gpu.ipynb` ile, bu repodaki aynı `python main.py berturk --cv` komutu çalıştırılarak üretilmiştir. Bölünmenin aynı olduğu `results/data/veri_ozeti.json` içindeki `test_md5` değeriyle doğrulanabilir.
 
+### Demo
+
+```bash
+python main.py demo                   # http://127.0.0.1:7860
+python main.py demo --llm             # "Claude'a da sor" seçeneğiyle (her tıklama 1-2 API isteği)
+```
+
+Arayüz, kayıtlı bütün modelleri yükler (klasik modeller, varsa BERTurk). Girilen metne seçilen gürültü türünü ve oranını uygular, temiz ve gürültülü tahminleri yan yana gösterir; tahmini değişen modeller ⚠️ ile işaretlenir. Önce en az `python main.py all --quick` çalıştırılmış olmalıdır.
+
+### Raporlanan sonuçları baştan üretmek
+
+```bash
+python main.py all            # klasik modeller + gürültü (~20-30 dk)
+python main.py berturk --cv   # GPU (Kaggle notebook'u ile)
+python main.py llm            # Claude API
+python main.py compare
+python main.py ironi --llm
+python main.py ttc
+python main.py report         # reports/sonuclar.md
+```
+
 İnternet erişimi yoksa veri seti `text,label` kolonlu bir CSV olarak verilebilir:
 
 ```bash
@@ -122,6 +145,8 @@ python main.py all --data-file veri.csv
 pip install pytest
 pytest -q
 ```
+
+Testler internet ve API anahtarı gerektirmez: LLM için sahte bir istemci, TTC-3600 için sentetik bir ARFF kullanılır. `tests/test_teslim.py` teslim koşullarını da otomatik denetler (aşağıya bakın).
 
 ## 4. Veri
 
@@ -147,18 +172,22 @@ src/trsent/
   evaluate.py              Macro/Micro-F1, sınıf bazlı metrikler, McNemar + Holm, bootstrap GA, confusion matrix
   config.py                Göreli yollar ve deney ayarları
   cli.py                   main.py komutları
+  demo.py                  Gradio demo arayüzü
   experiments/             Deney adımları (prepare, classical_exp, berturk_exp, llm_exp,
-                           compare_exp, irony_exp, ttc_exp)
+                           compare_exp, irony_exp, ttc_exp, report_exp)
 resources/                 İroni test seti (ironi_test.csv)
 notebooks/                 GPU gerektiren adımlar için Kaggle notebook'ları (yalnızca main.py'yi çağırır)
 results/                   Deney çıktıları (CSV, PNG): raporlanan sayılar buradadır
-reports/                   Teknik proje raporu
+reports/rapor.md           Teknik proje raporu
+reports/sonuclar.md        Otomatik üretilen sonuç tabloları (python main.py report)
 tests/                     Birim testleri
 ```
 
 ## 6. Sonuçlar
 
-_(Duygu analizi deneyleri tamamlandıkça güncellenecek.)_
+Bütün sonuç tabloları [`reports/sonuclar.md`](reports/sonuclar.md) dosyasındadır; yöntem ve tartışma [`reports/rapor.md`](reports/rapor.md) dosyasındadır.
+
+_(Duygu analizi sonuçları, deneyler tam veriyle çalıştırıldıktan sonra eklenecek.)_
 
 ### TTC-3600 konu sınıflandırma (ek görev)
 
@@ -173,3 +202,15 @@ Her model için 5-katlı CV'de en iyi ayar seçildi, %20'lik test kümesinde de�
 - En zor ayrılan kategoriler ekonomi ve teknolojidir (LinearSVC duyarlılığı 0.91 ve 0.90); en kolayı siyasettir (0.97). Bkz. `results/ttc/confusion.png`.
 - χ² ve MI ile özellik sayısını azaltmak MNB ve LinearSVC'de sonucu iyileştirmedi. Yalnızca, kelimenin geçip geçmediğine bakan Bernoulli NB'de yardımcı oldu (k = 1.000).
 - Kategorilerin ayırt edici kelimeleri `results/ttc/ayirt_edici_ozellikler.json` dosyasındadır (örneğin spor: futbol, transfer, lig, taraftar).
+
+## 7. Teslim kontrol listesi
+
+| Koşul | Nerede | Otomatik denetim |
+|---|---|---|
+| Tek giriş noktası, komut satırı arayüzü | `main.py` (`python main.py --help`) | `test_main_help_runs`, `test_every_command_documented` |
+| Bütün yollar göreli | `src/trsent/config.py` (`Paths`), `--root` | `test_no_absolute_paths` |
+| Veri, model ve gizli bilgiler repoda yok | `.gitignore` (`data/`, `models/`, `.env`) | `test_env_files` |
+| API anahtarı şablonu | `.env.example` (boş değerle) | `test_env_files` |
+| Bağımlılıklar tam | `requirements.txt`, `pyproject.toml` | `test_imports_are_in_requirements`, `test_requirements_match_pyproject` |
+| Sonuçlar repoda | `results/`, `reports/sonuclar.md` | — |
+| Rapor | `reports/rapor.md` | — |
