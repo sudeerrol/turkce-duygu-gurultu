@@ -9,6 +9,7 @@ Adımlar:
   ironi       İroni testi: eşleştirilmiş ironik/samimi cümlelerde bütün kayıtlı modeller
   ttc         Ek görev: TTC-3600 haber konu sınıflandırma (klasik modeller)
   all         prepare + classical
+  report      results/ klasöründen sonuç tablolarını üret (reports/sonuclar.md)
   demo        Tarayıcıda demo arayüzü (Gradio): bütün modeller + gürültü ekleme
   predict     Tek bir metin için tahmin (eğitilmiş klasik model ile)
 """
@@ -70,6 +71,8 @@ def build_parser() -> argparse.ArgumentParser:
     tp.add_argument("--seed", type=int, default=42)
     tp.add_argument("--ttc-file", default=None, help="İnternet yoksa: yerel Original.arff yolu")
     tp.add_argument("--ttc-names", default=None, help="İsteğe bağlı: özellik adları (Original.txt)")
+    rp = sub.add_parser("report", help="Sonuç tablolarını üret: reports/sonuclar.md")
+    rp.add_argument("--root", default=".")
     dp = sub.add_parser("demo", help="Gradio demo arayüzü (pip install gradio)")
     dp.add_argument("--root", default="."); dp.add_argument("--port", type=int, default=7860)
     dp.add_argument("--share", action="store_true", help="Geçici herkese açık Gradio bağlantısı oluştur")
@@ -100,6 +103,10 @@ def main(argv=None) -> int:
         print(joblib.load(mp).predict([preprocess(args.text)])[0])
         return 0
 
+    if args.cmd == "report":
+        from .experiments import report_exp
+        report_exp.run(paths)
+        return 0
     if args.cmd == "demo":
         try:
             import gradio  # noqa: F401
