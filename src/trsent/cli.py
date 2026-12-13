@@ -9,6 +9,7 @@ Adımlar:
   ironi       İroni testi: eşleştirilmiş ironik/samimi cümlelerde bütün kayıtlı modeller
   ttc         Ek görev: TTC-3600 haber konu sınıflandırma (klasik modeller)
   all         prepare + classical
+  demo        Tarayıcıda demo arayüzü (Gradio): bütün modeller + gürültü ekleme
   predict     Tek bir metin için tahmin (eğitilmiş klasik model ile)
 """
 from __future__ import annotations
@@ -69,6 +70,10 @@ def build_parser() -> argparse.ArgumentParser:
     tp.add_argument("--seed", type=int, default=42)
     tp.add_argument("--ttc-file", default=None, help="İnternet yoksa: yerel Original.arff yolu")
     tp.add_argument("--ttc-names", default=None, help="İsteğe bağlı: özellik adları (Original.txt)")
+    dp = sub.add_parser("demo", help="Gradio demo arayüzü (pip install gradio)")
+    dp.add_argument("--root", default="."); dp.add_argument("--port", type=int, default=7860)
+    dp.add_argument("--share", action="store_true", help="Geçici herkese açık Gradio bağlantısı oluştur")
+    dp.add_argument("--llm", action="store_true", help="Arayüzde 'Claude'a da sor' seçeneğini göster")
     pr = sub.add_parser("predict", help="Tek metin tahmini")
     pr.add_argument("text"); pr.add_argument("--root", default=".")
     pr.add_argument("--model", default="SVC_wordchar")
@@ -95,6 +100,22 @@ def main(argv=None) -> int:
         print(joblib.load(mp).predict([preprocess(args.text)])[0])
         return 0
 
+    if args.cmd == "demo":
+        try:
+            import gradio  # noqa: F401
+        except ImportError:
+            print("Demo için: pip install gradio", file=sys.stderr)
+            return 1
+        from . import demo
+        lcfg = None
+        if args.llm:
+            import os
+            from .experiments.llm_exp import LLMConfig
+            if not (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")):
+                print("ANTHROPIC_API_KEY bulunamadı (.env).", file=sys.stderr)
+                return 1
+            lcfg = LLMConfig()
+        return demo.run(paths, lcfg, args.port, args.share)
     if args.cmd == "compare":
         from .experiments import compare_exp
         return 0 if compare_exp.run(paths, args.n_boot, args.seed) else 1
