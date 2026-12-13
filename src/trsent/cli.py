@@ -4,6 +4,7 @@ Adımlar:
   prepare     Veriyi indir, sabit bölünmeyi ve gürültülü test setlerini üret
   classical   Klasik modeller: ablasyon, 5-katlı CV, test, gürültü dayanıklılığı
   berturk     BERTurk ince ayarı + test + gürültü dayanıklılığı (GPU önerilir)
+  llm         Claude API ile zero-shot / few-shot sınıflandırma (.env içinde ANTHROPIC_API_KEY)
   all         prepare + classical
   predict     Tek bir metin için tahmin (eğitilmiş klasik model ile)
 """
@@ -43,6 +44,15 @@ def build_parser() -> argparse.ArgumentParser:
     bp.add_argument("--max-len", type=int, default=None)
     bp.add_argument("--lr", type=float, default=None)
     bp.add_argument("--cv", action="store_true", help="Ayrıca 5-katlı çapraz doğrulama yap (5x süre)")
+    lp = sub.add_parser("llm", help="Claude API ile zero/few-shot sınıflandırma (ücretli API)")
+    _common(lp)
+    lp.add_argument("--model", default=None, help="Claude modeli (varsayılan: claude-opus-5-5)")
+    lp.add_argument("--effort", default=None, choices=["low", "medium", "high", "xhigh", "max"])
+    lp.add_argument("--n-test", type=int, default=None,
+                    help="Sınıf başına test örneği (varsayılan 200; --quick ile 20)")
+    lp.add_argument("--k-shot", type=int, default=None, help="Few-shot için sınıf başına örnek (varsayılan 3)")
+    lp.add_argument("--workers", type=int, default=None, help="Eşzamanlı istek sayısı (varsayılan 8)")
+    lp.add_argument("--no-noise", action="store_true", help="Gürültülü test setini atla (maliyeti azaltır)")
     pr = sub.add_parser("predict", help="Tek metin tahmini")
     pr.add_argument("text"); pr.add_argument("--root", default=".")
     pr.add_argument("--model", default="SVC_wordchar")
@@ -53,6 +63,11 @@ def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(message)s", datefmt="%H:%M:%S")
     paths = Paths(Path(args.root))
+    try:
+        from dotenv import load_dotenv
+        load_dotenv(paths.root / ".env")
+    except ImportError:
+        pass
 
     if args.cmd == "predict":
         import joblib
@@ -93,6 +108,22 @@ def main(argv=None) -> int:
             if getattr(args, k) is not None:
                 setattr(bcfg, k, getattr(args, k))
         berturk_exp.run(cfg, paths, bcfg, cv=args.cv)
+    if args.cmd == "llm":
+        import os
+        if not (paths.splits / "train.csv").exists():
+            print("Bölünme bulunamadı. Önce `python main.py prepare` çalıştırın.", file=sys.stderr)
+            return 1
+        if not (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")):
+            print("ANTHROPIC_API_KEY bulunamadı. .env.example dosyasını .env olarak kopyalayıp "
+                  "anahtarınızı yazın.", file=sys.stderr)
+            return 1
+        from .experiments import llm_exp
+        lkw = {k: v for k, v in [("model", args.model), ("effort", args.effort), ("n_test_per_class", args.n_test),
+                                 ("k_shot_per_class", args.k_shot), ("workers", args.workers)] if v is not None}
+        if args.no_noise:
+            lkw["noise"] = False
+        lcfg = (llm_exp.LLMConfig.quick if cfg.quick else llm_exp.LLMConfig)(seed=cfg.seed, **lkw)
+        llm_exp.run(cfg, paths, lcfg)
     logging.info("Bitti (%.1f dk). Sonuçlar: %s", (time.time() - t0) / 60, paths.results)
     return 0
 

@@ -1,0 +1,85 @@
+"""LLM deneyini gerçek API'ye gitmeden, sahte bir istemciyle test eder."""
+import json
+import random
+from types import SimpleNamespace
+
+import pandas as pd
+import pytest
+
+pytest.importorskip("anthropic")
+
+from trsent.cli import main  # noqa: E402
+from trsent.config import ExpConfig, Paths  # noqa: E402
+from trsent.experiments import llm_exp  # noqa: E402
+
+
+class FakeMessages:
+    def __init__(self, parent):
+        self.parent = parent
+
+    def create(self, **kw):
+        self.parent.calls.append(kw)
+        text = kw["messages"][0]["content"]
+        if "REFUSE" in text:
+            return SimpleNamespace(stop_reason="refusal", content=[], usage=None)
+        label = ("olumlu" if any(w in text for w in ("güzel", "harika", "😍")) else
+                 "olumsuz" if any(w in text for w in ("berbat", "kötü", "😡")) else "notr")
+        return SimpleNamespace(stop_reason="end_turn",
+                               content=[SimpleNamespace(type="text", text=json.dumps({"etiket": label}))],
+                               usage=SimpleNamespace(input_tokens=50, output_tokens=5, cache_read_input_tokens=0))
+
+
+class FakeClient:
+    def __init__(self):
+        self.calls = []
+        self.messages = FakeMessages(self)
+        self.beta = SimpleNamespace(messages=FakeMessages(self))
+
+
+def test_classifier_parse_cache_and_fallback(tmp_path):
+    cfg = llm_exp.LLMConfig(workers=2)
+    client = FakeClient()
+    clf = llm_exp.LLMClassifier(cfg, client=client, cache_path=tmp_path / "c.jsonl")
+    labels, status = clf.predict(["çok güzel", "berbat", "REFUSE bu"], llm_exp.build_system(None))
+    assert labels == ["olumlu", "olumsuz", "hata"] and status == ["ok", "ok", "ret"]
+    assert all(c["betas"] == [llm_exp.FALLBACK_BETA] and c["fallbacks"] == "default" for c in client.calls)
+    assert client.calls[0]["output_config"]["format"]["schema"]["properties"]["etiket"]["enum"]
+
+    clf2 = llm_exp.LLMClassifier(cfg, client=FakeClient(), cache_path=tmp_path / "c.jsonl")
+    assert clf2.predict(["çok güzel"], llm_exp.build_system(None))[0] == ["olumlu"]
+    assert clf2.usage["api_istegi"] == 0 and clf2.usage["onbellekten"] == 1
+
+
+def test_no_fallback_for_other_models():
+    client = FakeClient()
+    clf = llm_exp.LLMClassifier(llm_exp.LLMConfig(model="claude-haiku-5-5"), client=client)
+    clf.classify("güzel", "x")
+    assert "fallbacks" not in client.calls[0]
+
+
+def test_run_end_to_end(tmp_path):
+    random.seed(0)
+    words = {"positive": "güzel harika 😍", "negative": "berbat kötü 😡", "notr": "tarih şehir nüfus"}
+    rows = [(" ".join(random.choices(w.split(), k=2) + ["ürün", "kargo", f"k{i}"]), l)
+            for l, w in words.items() for i in range(120)]
+    csv = tmp_path / "veri.csv"
+    pd.DataFrame(rows, columns=["text", "label"]).to_csv(csv, index=False)
+    assert main(["prepare", "--root", str(tmp_path), "--data-file", str(csv), "--quick"]) == 0
+
+    paths = Paths(tmp_path)
+    llm_exp.run(ExpConfig(quick=True), paths, llm_exp.LLMConfig.quick(n_test_per_class=5, noise=True),
+                client=FakeClient())
+    preds = pd.read_csv(paths.results / "predictions" / "test_llm.csv")
+    assert list(preds.columns) == ["id", "label", "LLM_zero", "LLM_few"] and len(preds) == 15
+    summ = pd.read_csv(paths.results / "llm" / "test_ozet.csv")
+    assert set(summ["model"]) == {"LLM_zero", "LLM_few"} and (summ["macro_f1"] > 0.9).all()
+    assert (paths.results / "llm" / "gurultu.csv").exists()
+    assert len(json.load(open(paths.results / "llm" / "few_shot_ornekleri.json", encoding="utf-8"))) == 9
+
+
+def test_cli_requires_api_key(tmp_path, monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("ANTHROPIC_AUTH_TOKEN", raising=False)
+    (tmp_path / "data/splits").mkdir(parents=True)
+    (tmp_path / "data/splits/train.csv").write_text("text,label\n")
+    assert main(["llm", "--root", str(tmp_path), "--quick"]) == 1
