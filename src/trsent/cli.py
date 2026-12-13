@@ -5,6 +5,7 @@ Adımlar:
   classical   Klasik modeller: ablasyon, 5-katlı CV, test, gürültü dayanıklılığı
   berturk     BERTurk ince ayarı + test + gürültü dayanıklılığı (GPU önerilir)
   llm         Claude API ile zero-shot / few-shot sınıflandırma (.env içinde ANTHROPIC_API_KEY)
+  ironi       İroni testi: eşleştirilmiş ironik/samimi cümlelerde bütün kayıtlı modeller
   ttc         Ek görev: TTC-3600 haber konu sınıflandırma (klasik modeller)
   all         prepare + classical
   predict     Tek bir metin için tahmin (eğitilmiş klasik model ile)
@@ -54,6 +55,11 @@ def build_parser() -> argparse.ArgumentParser:
     lp.add_argument("--k-shot", type=int, default=None, help="Few-shot için sınıf başına örnek (varsayılan 3)")
     lp.add_argument("--workers", type=int, default=None, help="Eşzamanlı istek sayısı (varsayılan 8)")
     lp.add_argument("--no-noise", action="store_true", help="Gürültülü test setini atla (maliyeti azaltır)")
+    ip = sub.add_parser("ironi", help="İroni testi (kayıtlı modeller; --llm ile Claude da)")
+    ip.add_argument("--root", default=".")
+    ip.add_argument("--llm", action="store_true", help="Claude ile zero/few-shot da değerlendir (ücretli API)")
+    ip.add_argument("--model", default=None, help="--llm için Claude modeli (varsayılan: claude-opus-5-5)")
+    ip.add_argument("--effort", default=None, choices=["low", "medium", "high", "xhigh", "max"])
     tp = sub.add_parser("ttc", help="TTC-3600 konu sınıflandırma (veri SourceForge'dan indirilir)")
     tp.add_argument("--root", default="."); tp.add_argument("--quick", action="store_true")
     tp.add_argument("--seed", type=int, default=42)
@@ -84,6 +90,21 @@ def main(argv=None) -> int:
             return 1
         print(joblib.load(mp).predict([preprocess(args.text)])[0])
         return 0
+
+    if args.cmd == "ironi":
+        from .experiments import irony_exp
+        lcfg = None
+        if args.llm:
+            import os
+            from .experiments.llm_exp import LLMConfig
+            if not (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")):
+                print("ANTHROPIC_API_KEY bulunamadı (.env).", file=sys.stderr)
+                return 1
+            if not (paths.splits / "train.csv").exists():
+                print("Few-shot örnekleri için önce `python main.py prepare` çalıştırın.", file=sys.stderr)
+                return 1
+            lcfg = LLMConfig(**{k: v for k, v in [("model", args.model), ("effort", args.effort)] if v})
+        return 0 if irony_exp.run(paths, lcfg) is not None else 1
 
     cfg = ExpConfig(seed=args.seed, quick=args.quick)
     if args.cmd == "ttc":

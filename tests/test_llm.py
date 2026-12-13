@@ -83,3 +83,19 @@ def test_cli_requires_api_key(tmp_path, monkeypatch):
     (tmp_path / "data/splits").mkdir(parents=True)
     (tmp_path / "data/splits/train.csv").write_text("text,label\n")
     assert main(["llm", "--root", str(tmp_path), "--quick"]) == 1
+
+
+def test_irony_with_llm(tmp_path):
+    import shutil
+    from pathlib import Path as P
+    from trsent.experiments import irony_exp
+    random.seed(0)
+    rows = [(f"güzel ürün k{i}", "positive") for i in range(60)] + [(f"berbat ürün k{i}", "negative") for i in range(60)] \
+        + [(f"tarih şehir k{i}", "notr") for i in range(60)]
+    csv = tmp_path / "veri.csv"
+    pd.DataFrame(rows, columns=["text", "label"]).to_csv(csv, index=False)
+    assert main(["prepare", "--root", str(tmp_path), "--data-file", str(csv), "--quick"]) == 0
+    (tmp_path / "resources").mkdir()
+    shutil.copy(P(__file__).resolve().parents[1] / "resources" / "ironi_test.csv", tmp_path / "resources")
+    summ = irony_exp.run(Paths(tmp_path), llm_exp.LLMConfig(workers=2), client=FakeClient()).set_index("model")
+    assert {"LLM_zero", "LLM_few"} <= set(summ.index)
