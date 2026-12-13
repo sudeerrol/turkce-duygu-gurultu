@@ -5,6 +5,7 @@ Adımlar:
   classical   Klasik modeller: ablasyon, 5-katlı CV, test, gürültü dayanıklılığı
   berturk     BERTurk ince ayarı + test + gürültü dayanıklılığı (GPU önerilir)
   llm         Claude API ile zero-shot / few-shot sınıflandırma (.env içinde ANTHROPIC_API_KEY)
+  compare     Aileler arası karşılaştırma: McNemar + Holm, bootstrap GA, gürültü düşüşü grafiği
   ironi       İroni testi: eşleştirilmiş ironik/samimi cümlelerde bütün kayıtlı modeller
   ttc         Ek görev: TTC-3600 haber konu sınıflandırma (klasik modeller)
   all         prepare + classical
@@ -55,6 +56,9 @@ def build_parser() -> argparse.ArgumentParser:
     lp.add_argument("--k-shot", type=int, default=None, help="Few-shot için sınıf başına örnek (varsayılan 3)")
     lp.add_argument("--workers", type=int, default=None, help="Eşzamanlı istek sayısı (varsayılan 8)")
     lp.add_argument("--no-noise", action="store_true", help="Gürültülü test setini atla (maliyeti azaltır)")
+    cp = sub.add_parser("compare", help="Klasik / BERTurk / LLM karşılaştırması (önceki adımların tahminleri)")
+    cp.add_argument("--root", default="."); cp.add_argument("--seed", type=int, default=42)
+    cp.add_argument("--n-boot", type=int, default=2000, help="Bootstrap tekrar sayısı")
     ip = sub.add_parser("ironi", help="İroni testi (kayıtlı modeller; --llm ile Claude da)")
     ip.add_argument("--root", default=".")
     ip.add_argument("--llm", action="store_true", help="Claude ile zero/few-shot da değerlendir (ücretli API)")
@@ -91,6 +95,9 @@ def main(argv=None) -> int:
         print(joblib.load(mp).predict([preprocess(args.text)])[0])
         return 0
 
+    if args.cmd == "compare":
+        from .experiments import compare_exp
+        return 0 if compare_exp.run(paths, args.n_boot, args.seed) else 1
     if args.cmd == "ironi":
         from .experiments import irony_exp
         lcfg = None

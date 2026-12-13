@@ -99,3 +99,30 @@ def test_irony_with_llm(tmp_path):
     shutil.copy(P(__file__).resolve().parents[1] / "resources" / "ironi_test.csv", tmp_path / "resources")
     summ = irony_exp.run(Paths(tmp_path), llm_exp.LLMConfig(workers=2), client=FakeClient()).set_index("model")
     assert {"LLM_zero", "LLM_few"} <= set(summ.index)
+
+
+def test_compare_classical_and_llm(tmp_path):
+    from trsent.experiments import compare_exp
+    assert main(["compare", "--root", str(tmp_path)]) == 1  # tahmin yok
+    random.seed(0)
+    words = {"positive": "güzel harika 😍", "negative": "berbat kötü 😡", "notr": "tarih şehir nüfus"}
+    filler = "bu bir ve ama çok ürün kargo".split() + [f"k{i}" for i in range(300)]
+    rows = [(" ".join(random.choices(w.split(), k=2) + random.choices(filler, k=6)), l)
+            for l, w in words.items() for _ in range(150)]
+    csv = tmp_path / "veri.csv"
+    pd.DataFrame(rows, columns=["text", "label"]).to_csv(csv, index=False)
+    assert main(["all", "--root", str(tmp_path), "--data-file", str(csv), "--quick"]) == 0
+    llm_exp.run(ExpConfig(quick=True), Paths(tmp_path), llm_exp.LLMConfig.quick(n_test_per_class=10, noise=True),
+                client=FakeClient())
+    assert main(["compare", "--root", str(tmp_path), "--n-boot", "50"]) == 0
+    out = tmp_path / "results" / "karsilastirma"
+    full = pd.read_csv(out / "ozet_tum_test.csv")
+    sub = pd.read_csv(out / "ozet_llm_alt.csv")
+    assert set(full["aile"]) == {"klasik"} and set(sub["aile"]) == {"klasik", "llm"} and (sub["n"] == 30).all()
+    mc = pd.read_csv(out / "mcnemar_llm_alt.csv")
+    assert len(mc) == 7 * 6 // 2 and (mc["p_holm"] >= mc["p_value"]).all()
+    assert len(pd.read_csv(out / "bootstrap_llm_alt.csv")) == 1
+    drops = pd.read_csv(out / "gurultu_dusus.csv")
+    assert {"klasik", "llm"} == set(drops["aile"])
+    assert (out / "gurultu_karsilastirma.png").exists()
+    assert compare_exp.family("BERTurk") == "transformer"
