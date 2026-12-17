@@ -1,4 +1,4 @@
-# Türkçe Sosyal Medyada Duygu Analizi: Klasik Modeller, BERTurk ve Büyük Dil Modellerinin Gürültüye Dayanıklılık Karşılaştırması
+# Sosyal Medyada Duygu ve Gündem Analizi: Klasik Modeller, BERTurk ve LLM'lerin Gürültüye Dayanıklılık Karşılaştırması
 
 **Kategori:** Metin Sınıflandırma (Proje 5.5)
 
@@ -7,7 +7,6 @@
 | Ad Soyad | Öğrenci No | Rol |
 |---|---|---|
 | Sude Erol | 2309111107 | Ekip lideri |
-| _(ekip üyesi)_ | _(no)_ | _(rol)_ |
 
 ## Proje özeti
 
@@ -15,9 +14,9 @@ Kısa, gürültülü ve gayriresmî Türkçe sosyal medya metinlerini **olumlu /
 
 1. **Klasik modeller:** kelime ve karakter n-gram TF-IDF, χ² / Mutual Information özellik seçimi, Multinomial NB, Bernoulli NB, LinearSVC
 2. **İnce ayarlı BERTurk** (`dbmdz/bert-base-turkish-cased`)
-3. **Zero / few-shot büyük dil modeli**
+3. **Zero / few-shot büyük dil modeli** (Claude API, ince ayar olmadan)
 
-Ardından her modelin yazım hatası, Türkçe karakter kaybı (ş→s, ğ→g…), harf uzatma, emoji silme ve ironi karşısındaki dayanıklılığı kontrollü deneylerle ölçülüyor.
+Ardından her modelin yazım hatası, Türkçe karakter kaybı (ş→s, ğ→g…), argo/kısaltma (tşk, tmm, biliyom…), harf uzatma, emoji silme ve ironi karşısındaki dayanıklılığı kontrollü deneylerle ölçülüyor. Aileler doğruluğun yanında eğitim süresi, çıkarım hızı ve API maliyetiyle de karşılaştırılıyor; hatalı örnekler metin özelliklerine göre (emoji, olumsuzluk, zıtlık bağlacı…) inceleniyor. Ek görev olarak klasik modeller TTC-3600 haber konu (gündem) sınıflandırmasında da deneniyor.
 
 ---
 
@@ -26,13 +25,14 @@ Ardından her modelin yazım hatası, Türkçe karakter kaybı (ş→s, ğ→g�
 - **Python 3.10 veya üzeri** (3.10 – 3.13 ile test edildi)
 - İnternet bağlantısı (veri seti Hugging Face'ten indirilir)
 - Ek bir sistem kütüphanesi gerekmez. Klasik model deneyleri yalnızca CPU ile çalışır.
-- BERTurk ve LLM adımları için **NVIDIA GPU önerilir**. Bu adımların raporlanan sonuçları `results/` klasöründe hazır bulunur; GPU olmadan `--quick` modunda CPU'da da çalışır.
+- BERTurk adımı için **NVIDIA GPU önerilir** (Kaggle notebook'u hazır). GPU olmadan `--quick` modunda CPU'da da çalışır. Raporlanan sonuçlar `results/` klasörüne yazılır ve repoya eklenir; değerlendirici bunları yeniden eğitmeden görebilir.
+- LLM adımı için bir **Anthropic API anahtarı** gerekir (ücretlidir; diğer adımlar anahtarsız çalışır).
 - `torch` CPU sürümü `requirements.txt` ile kurulur. GPU kullanılacaksa CUDA'lı sürüm için: https://pytorch.org/get-started/locally/
 
 ## 2. Kurulum
 
 ```bash
-git clone <REPO_URL>
+git clone https://github.com/sudeerrol/turkce-duygu-gurultu.git
 cd turkce-duygu-gurultu
 
 # Sanal ortam
@@ -43,6 +43,9 @@ source .venv/bin/activate
 .venv\Scripts\Activate.ps1
 
 pip install -r requirements.txt
+
+# Yalnızca LLM adımı için: API anahtarını .env dosyasına yazın
+cp .env.example .env
 ```
 
 ## 3. Çalıştırma
@@ -66,7 +69,13 @@ Adımlar ayrı ayrı da çalıştırılabilir:
 |---|---|---|
 | `python main.py prepare` | Veriyi indirir, sabit train/test (5-fold) bölünmesini ve gürültülü test setlerini üretir | `data/splits/` |
 | `python main.py classical` | Ön işleme ablasyonu, 5-katlı CV (χ²/MI dahil), test değerlendirmesi, gürültü dayanıklılığı | `results/classical/`, `results/predictions/`, `models/classical/` |
+| `python main.py llm` | Claude API ile zero-shot ve few-shot sınıflandırma, gürültü dayanıklılığı | `results/llm/`, `results/predictions/` |
 | `python main.py berturk` | BERTurk ince ayarı (3 epoch, en iyi epoch doğrulama Macro-F1'ine göre), test, gürültü dayanıklılığı. `--cv` ile 5-katlı CV | `results/berturk/`, `results/predictions/`, `models/berturk/` |
+| `python main.py compare` | Klasik / BERTurk / LLM tahminlerini aynı örneklerde karşılaştırır: McNemar + Holm, bootstrap güven aralığı, gürültü düşüşü grafiği | `results/karsilastirma/` |
+| `python main.py ironi` | Eşleştirilmiş ironik/samimi cümle setinde kayıtlı bütün modeller (`--llm` ile Claude da) | `results/ironi/` |
+| `python main.py report` | `results/` altındaki çıktılardan bütün sonuç tablolarını üretir | `reports/sonuclar.md` |
+| `python main.py demo` | Tarayıcıda demo arayüzü (Gradio): metni bütün modellerle sınıflandırır, gürültü ekleyip karşılaştırır | http://127.0.0.1:7860 |
+| `python main.py ttc` | Ek görev: TTC-3600 haber konu sınıflandırma (MNB / BNB / LinearSVC, χ² / MI) | `results/ttc/` |
 
 BERTurk adımı:
 
@@ -75,7 +84,58 @@ python main.py berturk --quick        # CPU'da hızlı deneme (~5 dk; 600 eğiti
 python main.py berturk --cv           # Raporlanan deney (GPU; T4'te ~1 saat)
 ```
 
+LLM adımı:
+
+```bash
+python main.py llm --quick            # Deneme: sınıf başına 20 test metni, gürültüsüz (~120 istek)
+python main.py llm                    # Raporlanan deney: sınıf başına 200 metin + gürültülü kopyalar
+python main.py llm --model claude-haiku-5-5   # Daha ucuz model ile
+```
+
+- Varsayılan model `claude-opus-5-5`, çaba (`--effort`) `low`. Yanıt, JSON şemasıyla üç etiketten birine sınırlandırılır.
+- Few-shot örnekleri eğitim kümesinden sabit tohumla seçilir (sınıf başına 3, `--k-shot`) ve `results/llm/few_shot_ornekleri.json` dosyasına yazılır.
+- API ücretli olduğu için test kümesinin sınıf-dengeli bir alt örneklemi kullanılır (`--n-test`, sınıf başına). Gürültü deneyi yalnızca few-shot ayarıyla yapılır; `--no-noise` ile atlanabilir. Komut başlarken planlanan istek sayısını yazar.
+- Yanıtlar `data/llm_cache.jsonl` dosyasında önbelleklenir: komut yarıda kalırsa ya da yeniden çalıştırılırsa aynı metinler için tekrar ücret ödenmez.
+- Kullanılan token sayıları, tahmini USD maliyet (`maliyet_1000_ornek_usd`), örnek başına süre ve tek isteğin ortalama gecikmesi `results/llm/test_ozet.csv` içine yazılır. Maliyet, önbellekten gelen yanıtlar da sayılarak hesaplanır; yani komutu yeniden çalıştırmak tabloyu değiştirmez. Fiyatlar `src/trsent/experiments/llm_exp.py` içindeki `PRICES` tablosundadır.
+
+Karşılaştırma ve ironi adımları, önceki adımların kaydettiği tahminleri ve modelleri kullanır. Bu yüzden en sona çalıştırılır:
+
+```bash
+python main.py compare
+python main.py ironi                  # klasik modeller + (varsa) BERTurk
+python main.py ironi --llm            # Claude da dahil (120 API isteği)
+```
+
+- **compare:** LLM test kümesinin alt örnekleminde değerlendirildiği için iki tablo üretilir: tam test kümesi (klasik + BERTurk) ve LLM'in değerlendirildiği id'ler (bütün modeller). Bütün model çiftleri için kesin McNemar testi ve Holm düzeltmesi; her ailenin en iyi modelleri arasında Macro-F1 farkı için eşleştirilmiş bootstrap %95 güven aralığı. Ayrıca (`results/karsilastirma/`):
+  - `verimlilik.csv`: doğruluk – hız – maliyet tablosu (Macro-F1, eğitim süresi, ms/örnek, 1.000 örnek başına USD, cihaz)
+  - `sinif_f1_*.png`: sınıf bazında F1 grafiği; `hata_matrisi_*.csv`: model × gerçek × tahmin sayıları
+  - `hata_ornekleri_*.csv`: her ailenin en iyi modeli için karışıklık çifti başına hatalı örnek metinler
+  - `ortak_hatalar_*.csv` ve `hata_ortusme_*.csv`: bütün ailelerin yanıldığı metinler ve "hangi model doğru, hangisi yanlış" desenleri
+  - `hata_ozellik_*.csv`: emoji, harf uzatma, Türkçe karakter yokluğu, olumsuzluk, zıtlık bağlacı, argo, soru ve uzunluğa göre hata oranı farkı
+- **ironi:** `resources/ironi_test.csv`, ekip tarafından hazırlanan 30 cümle çiftidir. Her çiftte aynı olumlu açılış ("Harika, …", "Süper hizmet, …") bir kez ironik (gerçek duygu olumsuz), bir kez samimi (gerçek duygu olumlu) bir cümlede geçer. Yüzeydeki olumlu kelimelere dayanan bir model samimi cümleleri bilir, ironik olanlarda yanılır; `fark_samimi_eksi_ironik` sütunu bu bağımlılığı ölçer. LLM talimatı ironiye dikkat etmesini açıkça söyler; bu, sonuçlar yorumlanırken göz önünde bulundurulmalıdır. Hatalar üç türe ayrılır (`ironi_hata_turleri.csv`): `yuzey_olumlu` (ironik cümleye olumlu: övgü kelimelerine kanma), `notr_kacis` (nötr deme) ve `asiri_olumsuz` (samimi cümleye olumsuz). `ironi_hatalar.csv` her hatalı cümle için hangi modellerin yanıldığını listeler.
+
 > Raporlanan BERTurk sonuçları Kaggle'ın ücretsiz T4 GPU'sunda `notebooks/02_berturk_gpu.ipynb` ile, bu repodaki aynı `python main.py berturk --cv` komutu çalıştırılarak üretilmiştir. Bölünmenin aynı olduğu `results/data/veri_ozeti.json` içindeki `test_md5` değeriyle doğrulanabilir.
+
+### Demo
+
+```bash
+python main.py demo                   # http://127.0.0.1:7860
+python main.py demo --llm             # "Claude'a da sor" seçeneğiyle (her tıklama 1-2 API isteği)
+```
+
+Arayüz, kayıtlı bütün modelleri yükler (klasik modeller, varsa BERTurk). Girilen metne seçilen gürültü türünü ve oranını uygular, temiz ve gürültülü tahminleri yan yana gösterir; tahmini değişen modeller ⚠️ ile işaretlenir. Önce en az `python main.py all --quick` çalıştırılmış olmalıdır.
+
+### Raporlanan sonuçları baştan üretmek
+
+```bash
+python main.py all            # klasik modeller + gürültü (~20-30 dk)
+python main.py berturk --cv   # GPU (Kaggle notebook'u ile)
+python main.py llm            # Claude API
+python main.py compare
+python main.py ironi --llm
+python main.py ttc
+python main.py report         # reports/sonuclar.md
+```
 
 İnternet erişimi yoksa veri seti `text,label` kolonlu bir CSV olarak verilebilir:
 
@@ -90,11 +150,14 @@ pip install pytest
 pytest -q
 ```
 
+Testler internet ve API anahtarı gerektirmez: LLM için sahte bir istemci, TTC-3600 için sentetik bir ARFF kullanılır. `tests/test_teslim.py` teslim koşullarını da otomatik denetler (aşağıya bakın).
+
 ## 4. Veri
 
 - **Duygu analizi:** [`winvoker/turkish-sentiment-analysis-dataset`](https://huggingface.co/datasets/winvoker/turkish-sentiment-analysis-dataset), `prepare` adımında otomatik indirilir. Sınıf başına 10.000 örnek dengeli seçilir, %80 eğitim (5 katman) / %20 test olarak bölünür (seed = 42).
   - **Bilinen sınırlılık:** bu sette nötr cümleler Vikipedi'den alınmıştır. Bunun yarattığı alan farkı raporda tartışılmaktadır.
-- **Konu sınıflandırma (ek görev):** TTC-3600 (6 kategori × 600 haber).
+- **Konu sınıflandırma (ek görev):** TTC-3600 (Kılınç ve ark., 2017; 6 kategori × 600 haber, CC BY 4.0). `ttc` adımı, veri setinin yazarlarının [SourceForge sayfasından](https://sourceforge.net/projects/ttc-3600/) "Original" sürümünü indirir. Bu sürüm ham metin değil, önceden hesaplanmış 7.507 kelimelik bir ağırlık matrisidir (ARFF). Bu yüzden bu görevde yalnızca klasik modeller karşılaştırılır. İnternet yoksa: `python main.py ttc --ttc-file Original.arff`.
+- **İroni test seti:** `resources/ironi_test.csv` (60 cümle, repoda).
 
 Veri ve model dosyaları boyutları nedeniyle repoya eklenmez (`.gitignore`). Yukarıdaki komutlarla deterministik olarak yeniden üretilir.
 
@@ -103,6 +166,7 @@ Veri ve model dosyaları boyutları nedeniyle repoya eklenmez (`.gitignore`). Yu
 ```
 main.py                    Ana giriş noktası (komut satırı arayüzü)
 requirements.txt           Bağımlılıklar
+.env.example               API anahtarı şablonu (.env olarak kopyalanır, git'e eklenmez)
 pyproject.toml             Paket tanımı (pip install -e . ile kurulabilir)
 src/trsent/
   preprocess.py            Ön işleme hattı: mention/URL maskeleme, harf uzatma, hashtag, emoji, Türkçe I/İ
@@ -112,13 +176,45 @@ src/trsent/
   evaluate.py              Macro/Micro-F1, sınıf bazlı metrikler, McNemar + Holm, bootstrap GA, confusion matrix
   config.py                Göreli yollar ve deney ayarları
   cli.py                   main.py komutları
-  experiments/             Deney adımları (prepare, classical_exp, berturk_exp)
+  demo.py                  Gradio demo arayüzü
+  experiments/             Deney adımları (prepare, classical_exp, berturk_exp, llm_exp,
+                           compare_exp, irony_exp, ttc_exp, report_exp)
+resources/                 İroni test seti (ironi_test.csv)
 notebooks/                 GPU gerektiren adımlar için Kaggle notebook'ları (yalnızca main.py'yi çağırır)
 results/                   Deney çıktıları (CSV, PNG): raporlanan sayılar buradadır
-reports/                   Teknik proje raporu
+reports/rapor.md           Teknik proje raporu
+reports/sonuclar.md        Otomatik üretilen sonuç tabloları (python main.py report)
 tests/                     Birim testleri
 ```
 
 ## 6. Sonuçlar
 
-_(Deneyler tamamlandıkça güncellenecek.)_
+Bütün sonuç tabloları [`reports/sonuclar.md`](reports/sonuclar.md) dosyasındadır; yöntem ve tartışma [`reports/rapor.md`](reports/rapor.md) dosyasındadır.
+
+_(Duygu analizi sonuçları, deneyler tam veriyle çalıştırıldıktan sonra eklenecek.)_
+
+### TTC-3600 konu sınıflandırma (ek görev)
+
+Her model için 5-katlı CV'de en iyi ayar seçildi, %20'lik test kümesinde değerlendirildi (`results/ttc/`).
+
+| Model | Özellik seçimi | CV Macro-F1 | Test Macro-F1 |
+|---|---|---|---|
+| LinearSVC | yok (7.507 kelime) | 0.920 ± 0.006 | **0.938** |
+| Multinomial NB | yok (7.507 kelime) | 0.919 ± 0.008 | 0.922 |
+| Bernoulli NB | χ², k = 1.000 | 0.879 ± 0.012 | 0.867 |
+
+- En zor ayrılan kategoriler ekonomi ve teknolojidir (LinearSVC duyarlılığı 0.91 ve 0.90); en kolayı siyasettir (0.97). Bkz. `results/ttc/confusion.png`.
+- χ² ve MI ile özellik sayısını azaltmak MNB ve LinearSVC'de sonucu iyileştirmedi. Yalnızca, kelimenin geçip geçmediğine bakan Bernoulli NB'de yardımcı oldu (k = 1.000).
+- Kategorilerin ayırt edici kelimeleri `results/ttc/ayirt_edici_ozellikler.json` dosyasındadır (örneğin spor: futbol, transfer, lig, taraftar).
+
+## 7. Teslim kontrol listesi
+
+| Koşul | Nerede | Otomatik denetim |
+|---|---|---|
+| Tek giriş noktası, komut satırı arayüzü | `main.py` (`python main.py --help`) | `test_main_help_runs`, `test_every_command_documented` |
+| Bütün yollar göreli | `src/trsent/config.py` (`Paths`), `--root` | `test_no_absolute_paths` |
+| Veri, model ve gizli bilgiler repoda yok | `.gitignore` (`data/`, `models/`, `.env`) | `test_env_files` |
+| API anahtarı şablonu | `.env.example` (boş değerle) | `test_env_files` |
+| Bağımlılıklar tam | `requirements.txt`, `pyproject.toml` | `test_imports_are_in_requirements`, `test_requirements_match_pyproject` |
+| Sonuçlar repoda | `results/`, `reports/sonuclar.md` | — |
+| Rapor | `reports/rapor.md` | — |
