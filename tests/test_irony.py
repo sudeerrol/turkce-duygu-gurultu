@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 
 from trsent.cli import main
-from trsent.experiments.irony_exp import summarize
+from trsent.experiments.irony_exp import error_table, summarize
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -31,6 +31,19 @@ def test_summarize_surface_word_model():
     assert s.loc["mukemmel", "fark_samimi_eksi_ironik"] == 0 and s.loc["mukemmel", "cift_ikisi_dogru"] == 1
 
 
+def test_irony_error_types():
+    df = pd.DataFrame({"cift": [1, 1, 2, 2], "ironik": [1, 0, 1, 0], "text": list("abcd"),
+                       "label": ["olumsuz", "olumlu", "olumsuz", "olumlu"]})
+    df["SVC_word"] = ["olumlu", "olumlu", "notr", "olumsuz"]
+    df["BERTurk"] = df["label"]
+    df["LLM_few"] = ["olumlu", "olumlu", "olumsuz", "olumlu"]
+    errs, counts = error_table(df, ["SVC_word", "BERTurk", "LLM_few"])
+    c = counts.set_index("model")
+    assert c.loc["SVC_word", ["yuzey_olumlu", "notr_kacis", "asiri_olumsuz"]].tolist() == [1, 1, 1]
+    assert c.loc["BERTurk", "toplam_hata"] == 0 and c.loc["LLM_few", "aile"] == "llm"
+    assert errs.loc[errs["text"] == "a", "yanilan_model_sayisi"].iloc[0] == 2
+
+
 def test_irony_cli_with_classical_models(tmp_path):
     (tmp_path / "resources").mkdir()
     shutil.copy(REPO / "resources" / "ironi_test.csv", tmp_path / "resources")
@@ -47,3 +60,6 @@ def test_irony_cli_with_classical_models(tmp_path):
     summ = pd.read_csv(tmp_path / "results" / "ironi" / "ironi_ozet.csv")
     assert {"SVC_wordchar", "MNB_word"} <= set(summ["model"])
     assert (tmp_path / "results" / "ironi" / "ironi.png").exists()
+    counts = pd.read_csv(tmp_path / "results" / "ironi" / "ironi_hata_turleri.csv")
+    assert set(counts["model"]) == set(summ["model"]) and (counts["aile"] == "klasik").all()
+    assert (tmp_path / "results" / "ironi" / "ironi_hatalar.csv").exists()

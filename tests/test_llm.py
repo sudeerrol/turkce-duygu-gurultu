@@ -26,7 +26,8 @@ class FakeMessages:
                  "olumsuz" if any(w in text for w in ("berbat", "kötü", "😡")) else "notr")
         return SimpleNamespace(stop_reason="end_turn",
                                content=[SimpleNamespace(type="text", text=json.dumps({"etiket": label}))],
-                               usage=SimpleNamespace(input_tokens=50, output_tokens=5, cache_read_input_tokens=0))
+                               usage=SimpleNamespace(input_tokens=50, output_tokens=5, cache_read_input_tokens=1000,
+                                                    cache_creation_input_tokens=0))
 
 
 class FakeClient:
@@ -126,3 +127,41 @@ def test_compare_classical_and_llm(tmp_path):
     assert {"klasik", "llm"} == set(drops["aile"])
     assert (out / "gurultu_karsilastirma.png").exists()
     assert compare_exp.family("BERTurk") == "transformer"
+
+    eff = pd.read_csv(out / "verimlilik.csv")
+    assert set(eff["aile"]) == {"klasik", "llm"} and eff["macro_f1_llm_alt"].notna().all()
+    assert (eff.loc[eff["aile"] == "klasik", "maliyet_1000_ornek_usd"] == 0).all()
+    assert (eff.loc[eff["aile"] == "llm", "maliyet_1000_ornek_usd"] > 0).all()
+    for name in ("tum_test", "llm_alt"):
+        assert (out / f"sinif_f1_{name}.png").exists()
+        hm = pd.read_csv(out / f"hata_matrisi_{name}.csv")
+        assert hm.groupby("model")["n"].sum().eq(full["n"].iloc[0] if name == "tum_test" else 30).all()
+        ex = pd.read_csv(out / f"hata_ornekleri_{name}.csv")
+        assert (ex["gercek"] != ex["tahmin"]).all() and ex["text"].notna().all()
+        assert pd.read_csv(out / f"hata_ortusme_{name}.csv")["n"].sum() == (full["n"].iloc[0] if name == "tum_test" else 30)
+        feats = pd.read_csv(out / f"hata_ozellik_{name}.csv")
+        assert "emoji" in set(feats["ozellik"]) and feats["hata_var"].between(0, 1).all()
+
+    assert main(["report", "--root", str(tmp_path)]) == 0
+    text = (tmp_path / "reports" / "sonuclar.md").read_text(encoding="utf-8")
+    assert "## 5b. Doğruluk – hız – maliyet" in text and "## 5c. Hata analizi: LLM alt kümesi" in text
+
+
+def test_cost_counts_cached_hits_too(tmp_path):
+    cfg = llm_exp.LLMConfig(model="claude-sonnet-5-5", workers=1)
+    sysmsg = llm_exp.build_system(None)
+    clf = llm_exp.LLMClassifier(cfg, client=FakeClient(), cache_path=tmp_path / "c.jsonl")
+    b = clf.equiv_snapshot(); clf.predict(["güzel", "berbat"], sysmsg)
+    first = clf.efficiency(b, clf.equiv_snapshot())
+    # 2 örnek × (50 girdi × 2$ + 5 çıktı × 10$ + 1000 önbellek × 0.10$) / 1e6
+    assert first["tahmini_maliyet_usd"] == pytest.approx(2 * (100 + 50 + 100) / 1e6)
+    assert first["maliyet_1000_ornek_usd"] == pytest.approx(0.25)
+    # ikinci çalıştırma önbellekten gelir ama eşdeğer maliyet aynı kalır
+    clf2 = llm_exp.LLMClassifier(cfg, client=FakeClient(), cache_path=tmp_path / "c.jsonl")
+    b = clf2.equiv_snapshot(); clf2.predict(["güzel", "berbat"], sysmsg)
+    again = clf2.efficiency(b, clf2.equiv_snapshot())
+    assert clf2.usage["api_istegi"] == 0
+    assert again["tahmini_maliyet_usd"] == pytest.approx(first["tahmini_maliyet_usd"])
+    assert again["gecikme_ms_ornek"] >= 0
+    assert llm_exp.estimate_cost("bilinmeyen-model", {"input_tokens": 10}) != \
+        llm_exp.estimate_cost("bilinmeyen-model", {"input_tokens": 10})  # NaN

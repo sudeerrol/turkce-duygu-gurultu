@@ -8,7 +8,13 @@ olanlarda yanılır; iki doğruluk arasındaki fark bu bağımlılığı ölçer
 Değerlendirilen modeller: kayıtlı klasik modeller, varsa BERTurk ve `--llm` ile
 Claude (zero- ve few-shot).
 
-Çıktılar (results/ironi/): tahminler.csv, ironi_ozet.csv, ironi.png
+Hata türleri (ironi_hatalar.csv, ironi_hata_turleri.csv):
+  yuzey_olumlu   ironik cümleye "olumlu" — yüzeydeki övgü kelimelerine kanma
+  notr_kacis     ironik ya da samimi cümleye "notr" — duyguyu yakalayamama
+  asiri_olumsuz  samimi cümleye "olumsuz" — ironi yokken ironi / olumsuzluk görme
+
+Çıktılar (results/ironi/): tahminler.csv, ironi_ozet.csv, ironi.png,
+  ironi_hatalar.csv, ironi_hata_turleri.csv
 """
 from __future__ import annotations
 
@@ -21,6 +27,37 @@ from ..preprocess import TRANSFORMER_CFG, preprocess_series
 
 log = logging.getLogger(__name__)
 
+def error_type(ironik: int, pred: str) -> str | None:
+    if ironik:
+        return None if pred == "olumsuz" else "yuzey_olumlu" if pred == "olumlu" else "notr_kacis"
+    return None if pred == "olumlu" else "asiri_olumsuz" if pred == "olumsuz" else "notr_kacis"
+
+
+ERROR_TYPES = ["yuzey_olumlu", "notr_kacis", "asiri_olumsuz"]
+
+
+def error_table(df: pd.DataFrame, models: list[str]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """(cümle × model hata listesi, model × hata türü sayıları)."""
+    from .compare_exp import family
+    rows = []
+    for m in models:
+        for _, r in df.iterrows():
+            t = error_type(r["ironik"], r[m])
+            if t:
+                rows.append({"cift": r["cift"], "ironik": r["ironik"], "text": r["text"], "label": r["label"],
+                             "model": m, "aile": family(m), "tahmin": r[m], "hata_turu": t})
+    errs = pd.DataFrame(rows, columns=["cift", "ironik", "text", "label", "model", "aile", "tahmin", "hata_turu"])
+    counts = (errs.groupby(["model", "hata_turu"]).size().unstack(fill_value=0)
+              .reindex(index=models, columns=ERROR_TYPES, fill_value=0).reset_index())
+    counts.insert(1, "aile", counts["model"].map(family))
+    counts["toplam_hata"] = counts[ERROR_TYPES].sum(axis=1)
+    # Her cümlede kaç model yanıldı: bütün ailelerin yanıldığı cümleler en zor ironiler
+    if not errs.empty:
+        n_wrong = errs.groupby("text")["model"].nunique()
+        errs["yanilan_model_sayisi"] = errs["text"].map(n_wrong)
+    return errs, counts
+
+
 def summarize(df: pd.DataFrame, models: list[str]) -> pd.DataFrame:
     rows = []
     ir, sa = df[df["ironik"] == 1], df[df["ironik"] == 0]
@@ -31,6 +68,8 @@ def summarize(df: pd.DataFrame, models: list[str]) -> pd.DataFrame:
                      "dogruluk_ironik": float((ir[m] == ir["label"]).mean()),
                      "dogruluk_samimi": float((sa[m] == sa["label"]).mean()),
                      "ironikte_olumlu_orani": float((ir[m] == "olumlu").mean()),
+                     "ironikte_notr_orani": float((ir[m] == "notr").mean()),
+                     "samimide_olumsuz_orani": float((sa[m] == "olumsuz").mean()),
                      "cift_ikisi_dogru": float(both.mean()),
                      "macro_f1": metrics(df["label"], df[m])["macro_f1"]})
     out = pd.DataFrame(rows)
@@ -82,6 +121,10 @@ def run(paths: Paths, lcfg=None, irony_file=None, client=None) -> pd.DataFrame |
     summ = summarize(df, list(preds))
     summ.to_csv(out / "ironi_ozet.csv", index=False)
     log.info("İroni testi (%d çift):\n%s", df["cift"].nunique(), summ.round(3).to_string(index=False))
+    errs, counts = error_table(df, list(preds))
+    errs.to_csv(out / "ironi_hatalar.csv", index=False)
+    counts.to_csv(out / "ironi_hata_turleri.csv", index=False)
+    log.info("İroni hata türleri:\n%s", counts.to_string(index=False))
 
     import matplotlib
     matplotlib.use("Agg")

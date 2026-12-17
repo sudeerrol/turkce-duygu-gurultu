@@ -1,4 +1,4 @@
-# Türkçe Sosyal Medyada Duygu Analizi: Klasik Modeller, BERTurk ve Büyük Dil Modellerinin Gürültüye Dayanıklılık Karşılaştırması
+# Sosyal Medyada Duygu ve Gündem Analizi: Klasik Modeller, BERTurk ve LLM'lerin Gürültüye Dayanıklılık Karşılaştırması
 
 **Kategori:** Metin Sınıflandırma (Proje 5.5)
 
@@ -7,7 +7,6 @@
 | Ad Soyad | Öğrenci No | Rol |
 |---|---|---|
 | Sude Erol | 2309111107 | Ekip lideri |
-| _(ekip üyesi)_ | _(no)_ | _(rol)_ |
 
 ## Proje özeti
 
@@ -17,7 +16,7 @@ Kısa, gürültülü ve gayriresmî Türkçe sosyal medya metinlerini **olumlu /
 2. **İnce ayarlı BERTurk** (`dbmdz/bert-base-turkish-cased`)
 3. **Zero / few-shot büyük dil modeli** (Claude API, ince ayar olmadan)
 
-Ardından her modelin yazım hatası, Türkçe karakter kaybı (ş→s, ğ→g…), harf uzatma, emoji silme ve ironi karşısındaki dayanıklılığı kontrollü deneylerle ölçülüyor.
+Ardından her modelin yazım hatası, Türkçe karakter kaybı (ş→s, ğ→g…), argo/kısaltma (tşk, tmm, biliyom…), harf uzatma, emoji silme ve ironi karşısındaki dayanıklılığı kontrollü deneylerle ölçülüyor. Aileler doğruluğun yanında eğitim süresi, çıkarım hızı ve API maliyetiyle de karşılaştırılıyor; hatalı örnekler metin özelliklerine göre (emoji, olumsuzluk, zıtlık bağlacı…) inceleniyor. Ek görev olarak klasik modeller TTC-3600 haber konu (gündem) sınıflandırmasında da deneniyor.
 
 ---
 
@@ -97,7 +96,7 @@ python main.py llm --model claude-haiku-5-5   # Daha ucuz model ile
 - Few-shot örnekleri eğitim kümesinden sabit tohumla seçilir (sınıf başına 3, `--k-shot`) ve `results/llm/few_shot_ornekleri.json` dosyasına yazılır.
 - API ücretli olduğu için test kümesinin sınıf-dengeli bir alt örneklemi kullanılır (`--n-test`, sınıf başına). Gürültü deneyi yalnızca few-shot ayarıyla yapılır; `--no-noise` ile atlanabilir. Komut başlarken planlanan istek sayısını yazar.
 - Yanıtlar `data/llm_cache.jsonl` dosyasında önbelleklenir: komut yarıda kalırsa ya da yeniden çalıştırılırsa aynı metinler için tekrar ücret ödenmez.
-- Kullanılan token sayıları `results/llm/test_ozet.csv` içine yazılır.
+- Kullanılan token sayıları, tahmini USD maliyet (`maliyet_1000_ornek_usd`), örnek başına süre ve tek isteğin ortalama gecikmesi `results/llm/test_ozet.csv` içine yazılır. Maliyet, önbellekten gelen yanıtlar da sayılarak hesaplanır; yani komutu yeniden çalıştırmak tabloyu değiştirmez. Fiyatlar `src/trsent/experiments/llm_exp.py` içindeki `PRICES` tablosundadır.
 
 Karşılaştırma ve ironi adımları, önceki adımların kaydettiği tahminleri ve modelleri kullanır. Bu yüzden en sona çalıştırılır:
 
@@ -107,8 +106,13 @@ python main.py ironi                  # klasik modeller + (varsa) BERTurk
 python main.py ironi --llm            # Claude da dahil (120 API isteği)
 ```
 
-- **compare:** LLM test kümesinin alt örnekleminde değerlendirildiği için iki tablo üretilir: tam test kümesi (klasik + BERTurk) ve LLM'in değerlendirildiği id'ler (bütün modeller). Bütün model çiftleri için kesin McNemar testi ve Holm düzeltmesi; her ailenin en iyi modelleri arasında Macro-F1 farkı için eşleştirilmiş bootstrap %95 güven aralığı.
-- **ironi:** `resources/ironi_test.csv`, ekip tarafından hazırlanan 30 cümle çiftidir. Her çiftte aynı olumlu açılış ("Harika, …", "Süper hizmet, …") bir kez ironik (gerçek duygu olumsuz), bir kez samimi (gerçek duygu olumlu) bir cümlede geçer. Yüzeydeki olumlu kelimelere dayanan bir model samimi cümleleri bilir, ironik olanlarda yanılır; `fark_samimi_eksi_ironik` sütunu bu bağımlılığı ölçer. LLM talimatı ironiye dikkat etmesini açıkça söyler; bu, sonuçlar yorumlanırken göz önünde bulundurulmalıdır.
+- **compare:** LLM test kümesinin alt örnekleminde değerlendirildiği için iki tablo üretilir: tam test kümesi (klasik + BERTurk) ve LLM'in değerlendirildiği id'ler (bütün modeller). Bütün model çiftleri için kesin McNemar testi ve Holm düzeltmesi; her ailenin en iyi modelleri arasında Macro-F1 farkı için eşleştirilmiş bootstrap %95 güven aralığı. Ayrıca (`results/karsilastirma/`):
+  - `verimlilik.csv`: doğruluk – hız – maliyet tablosu (Macro-F1, eğitim süresi, ms/örnek, 1.000 örnek başına USD, cihaz)
+  - `sinif_f1_*.png`: sınıf bazında F1 grafiği; `hata_matrisi_*.csv`: model × gerçek × tahmin sayıları
+  - `hata_ornekleri_*.csv`: her ailenin en iyi modeli için karışıklık çifti başına hatalı örnek metinler
+  - `ortak_hatalar_*.csv` ve `hata_ortusme_*.csv`: bütün ailelerin yanıldığı metinler ve "hangi model doğru, hangisi yanlış" desenleri
+  - `hata_ozellik_*.csv`: emoji, harf uzatma, Türkçe karakter yokluğu, olumsuzluk, zıtlık bağlacı, argo, soru ve uzunluğa göre hata oranı farkı
+- **ironi:** `resources/ironi_test.csv`, ekip tarafından hazırlanan 30 cümle çiftidir. Her çiftte aynı olumlu açılış ("Harika, …", "Süper hizmet, …") bir kez ironik (gerçek duygu olumsuz), bir kez samimi (gerçek duygu olumlu) bir cümlede geçer. Yüzeydeki olumlu kelimelere dayanan bir model samimi cümleleri bilir, ironik olanlarda yanılır; `fark_samimi_eksi_ironik` sütunu bu bağımlılığı ölçer. LLM talimatı ironiye dikkat etmesini açıkça söyler; bu, sonuçlar yorumlanırken göz önünde bulundurulmalıdır. Hatalar üç türe ayrılır (`ironi_hata_turleri.csv`): `yuzey_olumlu` (ironik cümleye olumlu: övgü kelimelerine kanma), `notr_kacis` (nötr deme) ve `asiri_olumsuz` (samimi cümleye olumsuz). `ironi_hatalar.csv` her hatalı cümle için hangi modellerin yanıldığını listeler.
 
 > Raporlanan BERTurk sonuçları Kaggle'ın ücretsiz T4 GPU'sunda `notebooks/02_berturk_gpu.ipynb` ile, bu repodaki aynı `python main.py berturk --cv` komutu çalıştırılarak üretilmiştir. Bölünmenin aynı olduğu `results/data/veri_ozeti.json` içindeki `test_md5` değeriyle doğrulanabilir.
 

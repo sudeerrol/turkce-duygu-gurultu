@@ -108,6 +108,39 @@ def build(paths: Paths) -> str:
             parts += ["Ailelerin en iyileri arasında Macro-F1 farkı (A − B), eşleştirilmiş bootstrap %95 GA:", "",
                       md_table(bs), ""]
 
+    eff = _read(k / "verimlilik.csv")
+    if eff is not None and not eff.empty:
+        cols = [c for c in ["model", "aile", "macro_f1", "macro_f1_llm_alt", "egitim_s", "cikarim_ms_ornek",
+                            "gecikme_ms_ornek", "maliyet_1000_ornek_usd", "cihaz"] if c in eff.columns]
+        parts += ["## 5b. Doğruluk – hız – maliyet", "",
+                  "`cikarim_ms_ornek`: toplam çıkarım süresi / örnek sayısı (LLM'de paralel istekler ve önbellek "
+                  "isabetleri dahil duvar saati). `gecikme_ms_ornek`: LLM'de tek bir API isteğinin ortalama yanıt "
+                  "süresi. `maliyet_1000_ornek_usd`: LLM için token sayılarından hesaplanan tahmini API ücreti "
+                  "(önbellekten gelen yanıtlar da sayılır); yerel modellerde 0, donanım `cihaz` sütununda.", "",
+                  md_table(eff[cols]), ""]
+
+    for name, title in (("tum_test", "tam test kümesi"), ("llm_alt", "LLM alt kümesi")):
+        hm = _read(k / f"hata_ozellik_{name}.csv")
+        ex = _read(k / f"hata_ornekleri_{name}.csv")
+        ov = _read(k / f"hata_ortusme_{name}.csv")
+        if hm is None and ex is None:
+            continue
+        parts += [f"## 5c. Hata analizi: {title}", "",
+                  _img(f"karsilastirma/sinif_f1_{name}.png", "Sınıf bazında F1"), ""]
+        if ov is not None and not ov.empty:
+            parts += ["Ailelerin en iyi modelleri hangi örneklerde birlikte doğru / yanlış (D = doğru, Y = yanlış):", "",
+                      md_table(ov, 3), ""]
+        if hm is not None and not hm.empty:
+            piv = hm.pivot_table(index="ozellik", columns="model", values="fark", sort=False).reset_index()
+            nvar = hm.groupby("ozellik", sort=False)["n_var"].first().reset_index()
+            parts += ["Metin özelliğine göre hata oranı farkı (özellik var − yok; pozitif = o özellik "
+                      "hatayı artırıyor):", "", md_table(nvar.merge(piv, on="ozellik"), 3), ""]
+        if ex is not None and not ex.empty:
+            show = ex.groupby(["model", "gercek", "tahmin"], sort=False).head(2)
+            show = show.assign(text=show["text"].astype(str).str.slice(0, 120))
+            parts += [f"Hatalı örnekler (her karışıklık çiftinden 2; tamamı `results/karsilastirma/"
+                      f"hata_ornekleri_{name}.csv`):", "", md_table(show[["model", "gercek", "tahmin", "text"]]), ""]
+
     drops = _read(k / "gurultu_dusus.csv")
     if drops is not None and not drops.empty:
         drops = drops.assign(kosul=drops["kind"] + " " + drops["rate"].map(lambda v: f"{v:g}"))
@@ -124,6 +157,15 @@ def build(paths: Paths) -> str:
                   md_table(ir[["model", "dogruluk_samimi", "dogruluk_ironik", "fark_samimi_eksi_ironik",
                                "ironikte_olumlu_orani", "cift_ikisi_dogru"]], 3), "",
                   _img("ironi/ironi.png", "İroni testi"), ""]
+        it = _read(r / "ironi" / "ironi_hata_turleri.csv")
+        if it is not None:
+            parts += ["Hata türleri: `yuzey_olumlu` ironik cümleye olumlu (övgü kelimelerine kanma), `notr_kacis` "
+                      "nötr deme, `asiri_olumsuz` samimi cümleye olumsuz.", "", md_table(it), ""]
+            ih = _read(r / "ironi" / "ironi_hatalar.csv")
+            if ih is not None and not ih.empty:
+                hard = (ih.sort_values("yanilan_model_sayisi", ascending=False)
+                        .drop_duplicates("text").head(5)[["text", "label", "yanilan_model_sayisi"]])
+                parts += ["En çok modelin yanıldığı cümleler:", "", md_table(hard), ""]
 
     tt = _read(r / "ttc" / "test_ozet.csv")
     if tt is not None:

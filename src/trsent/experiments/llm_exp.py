@@ -10,7 +10,7 @@ Yanıtlar `data/llm_cache.jsonl` dosyasında önbelleklenir: komut yarıda kesil
 tekrar çalıştırılırsa daha önce sorulan metinler için yeniden ücret ödenmez.
 
 Çıktılar:
-  results/llm/test_ozet.csv, confusion.png, gurultu.csv, few_shot_ornekleri.json
+  results/llm/test_ozet.csv (Macro-F1, süre, token ve tahmini USD maliyet), confusion.png, gurultu.csv, few_shot_ornekleri.json
   results/predictions/test_llm.csv, noisy_llm.csv
   data/llm_cache.jsonl                         (git'e eklenmez)
 """
@@ -38,6 +38,25 @@ DEFAULT_MODEL = "claude-opus-5-5"
 # Sunucu tarafı ret yedeği (refusal fallback) yalnızca bu modellerde var
 FALLBACK_MODELS = {"claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5", "claude-fable-5-2", "claude-fable-5-1"}
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
+
+TOKEN_KEYS = ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")
+
+# USD / milyon token: (girdi, çıktı, önbellekten okuma, önbelleğe yazma)
+# Kaynak: Anthropic fiyat tablosu (Kasım 2026). Önbelleğe yazma = 1,25 × girdi (5 dk önbellek).
+# Fiyat değişirse yalnızca bu tabloyu güncelleyin; bilinmeyen modelde maliyet NaN yazılır.
+PRICES = {
+    "claude-opus-5-5": (4.00, 20.00, 0.20, 5.00),
+    "claude-sonnet-5-5": (2.00, 10.00, 0.10, 2.50),
+    "claude-haiku-5-5": (0.10, 0.50, 0.01, 0.125),
+}
+
+
+def estimate_cost(model: str, tokens: dict) -> float:
+    """Token sayılarından tahmini USD maliyet."""
+    if model not in PRICES:
+        return float("nan")
+    return sum(tokens.get(k, 0) * p for k, p in zip(TOKEN_KEYS, PRICES[model])) / 1e6
+
 
 FAIL = "hata"  # yanıt alınamayan örneklerin tahmini; metriklerde yanlış sayılır
 
@@ -109,8 +128,11 @@ class LLMClassifier:
         self.cfg, self.client = cfg, client
         self.cache_path = Path(cache_path) if cache_path else None
         self.cache: dict[str, dict] = {}
-        self.usage = {"api_istegi": 0, "input_tokens": 0, "output_tokens": 0,
-                      "cache_read_input_tokens": 0, "onbellekten": 0}
+        # usage: bu çalıştırmada gerçekten ödenen istekler.
+        # equiv: önbellekten gelenler dahil "her örnek API'ye sorulsaydı" eşdeğeri; maliyet ve
+        # gecikme tablosu bundan hesaplanır, böylece komutu yeniden çalıştırmak sonucu değiştirmez.
+        self.usage = {"api_istegi": 0, **{k: 0 for k in TOKEN_KEYS}, "onbellekten": 0}
+        self.equiv = {"ornek": 0, **{k: 0 for k in TOKEN_KEYS}, "gecikme_s": 0.0, "gecikme_n": 0}
         self._lock = threading.Lock()
         if self.cache_path and self.cache_path.exists():
             for line in self.cache_path.read_text(encoding="utf-8").splitlines():
@@ -153,26 +175,56 @@ class LLMClassifier:
             if key in self.cache:
                 self.usage["onbellekten"] += 1
                 r = self.cache[key]
+                self._add_equiv(r)
                 return r["label"], r["status"]
+        t0 = time.perf_counter()
         try:
             resp = self._call(system, text)
         except (anthropic.RateLimitError, anthropic.InternalServerError, anthropic.APIConnectionError) as e:
             # SDK kendi denemelerini tüketti; önbelleğe yazılmaz, sonraki çalıştırmada yeniden sorulur
             log.warning("API hatası (%s): %s", type(e).__name__, str(e)[:200])
             return FAIL, "api_hatasi"
+        latency = time.perf_counter() - t0
         label, status = self._parse(resp)
         u = getattr(resp, "usage", None)
+        tokens = {k: int(getattr(u, k, 0) or 0) for k in TOKEN_KEYS}
         with self._lock:
             self.usage["api_istegi"] += 1
-            for k in ("input_tokens", "output_tokens", "cache_read_input_tokens"):
-                self.usage[k] += int(getattr(u, k, 0) or 0)
-            rec = {"key": key, "label": label, "status": status}
+            for k, v in tokens.items():
+                self.usage[k] += v
+            rec = {"key": key, "label": label, "status": status, **tokens, "sure_s": round(latency, 4)}
+            self._add_equiv(rec)
             self.cache[key] = rec
             if self.cache_path:
                 self.cache_path.parent.mkdir(parents=True, exist_ok=True)
                 with open(self.cache_path, "a", encoding="utf-8") as f:
                     f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         return label, status
+
+    def _add_equiv(self, rec: dict) -> None:
+        """Kilit altında çağrılır. Eski önbellek kayıtlarında token yoksa 0 sayılır."""
+        self.equiv["ornek"] += 1
+        for k in TOKEN_KEYS:
+            self.equiv[k] += int(rec.get(k, 0) or 0)
+        if rec.get("sure_s") is not None:
+            self.equiv["gecikme_s"] += rec["sure_s"]
+            self.equiv["gecikme_n"] += 1
+
+    def equiv_snapshot(self) -> dict:
+        with self._lock:
+            return dict(self.equiv)
+
+    def efficiency(self, before: dict, after: dict) -> dict:
+        """İki anlık görüntü arasındaki örnekler için token, maliyet ve gecikme özeti."""
+        d = {k: after[k] - before[k] for k in after}
+        n = max(d["ornek"], 1)
+        cost = estimate_cost(self.cfg.model, d)
+        lat_n = d["gecikme_n"]
+        return {**{k: d[k] for k in TOKEN_KEYS},
+                "tahmini_maliyet_usd": cost,
+                "maliyet_1000_ornek_usd": cost / n * 1000,
+                # tek isteğin ortalama yanıt süresi (paralellikten bağımsız)
+                "gecikme_ms_ornek": d["gecikme_s"] / lat_n * 1000 if lat_n else float("nan")}
 
     def predict(self, texts, system: str) -> tuple[list[str], list[str]]:
         texts = list(texts)
@@ -218,14 +270,17 @@ def run(cfg: ExpConfig, paths: Paths, lcfg: LLMConfig | None = None, client=None
     preds, summ = test[["id", "label"]].copy(), []
     for name, system in modes.items():
         log.info("%s çalışıyor...", name)
-        t0 = time.perf_counter()
+        before, t0 = clf.equiv_snapshot(), time.perf_counter()
         p, st = clf.predict(prep(test["text"]), system)
         sec = time.perf_counter() - t0
+        eff = clf.efficiency(before, clf.equiv_snapshot())
         preds[name] = p
         log.info("TEST %s\n%s", name, report(test["label"], p))
         summ.append({"model": name, "aile": "llm", **metrics(test["label"], p),
                      "n_test": len(test), "basarisiz": sum(s != "ok" for s in st),
-                     "sure_s": sec, **{f"cfg_{k}": v for k, v in asdict(lcfg).items()}})
+                     "sure_s": sec,  # duvar saati; workers kadar paralel istek, önbellek isabetleri dahil
+                     "cikarim_ms_ornek": sec / max(len(test), 1) * 1000,
+                     **eff, **{f"cfg_{k}": v for k, v in asdict(lcfg).items()}})
     preds.to_csv(pred_dir / "test_llm.csv", index=False)
 
     if lcfg.noise and not noisy.empty:

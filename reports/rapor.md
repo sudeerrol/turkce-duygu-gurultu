@@ -1,11 +1,10 @@
-# Türkçe Sosyal Medyada Duygu Analizi: Klasik Modeller, BERTurk ve Büyük Dil Modellerinin Gürültüye Dayanıklılık Karşılaştırması
+# Sosyal Medyada Duygu ve Gündem Analizi: Klasik Modeller, BERTurk ve LLM'lerin Gürültüye Dayanıklılık Karşılaştırması
 
 **Proje 5.5 — Metin Sınıflandırma**
 
 | Ad Soyad | Öğrenci No | Rol |
 |---|---|---|
 | Sude Erol | 2309111107 | Ekip lideri |
-| _(ekip üyesi)_ | _(no)_ | _(rol)_ |
 
 > **Taslak notu.** Yöntem bölümleri koddaki ayarlarla birebir uyumludur. `[DOLDURULACAK]` ile işaretli yerler, deneyler tam veriyle çalıştırıldıktan sonra `reports/sonuclar.md` dosyasındaki sayılarla doldurulmalıdır. Bütün sayılar o dosyadan alınır, elle hesaplanmaz.
 
@@ -19,7 +18,7 @@ Bu çalışmada kısa, gürültülü ve gayriresmî Türkçe sosyal medya metinl
 2. ince ayarlı BERTurk,
 3. ince ayar yapılmadan zero-shot ve few-shot kullanılan bir büyük dil modeli (Claude).
 
-Modellerin dayanıklılığı dört tür kontrollü gürültüye karşı ölçülmüştür: yazım hatası, Türkçe karakter kaybı, harf uzatma ve emoji silme. Ayrıca eşleştirilmiş bir ironi test setiyle modellerin yüzeydeki kelimelere ne kadar dayandığı incelenmiştir. Modeller arasındaki farkların anlamlılığı McNemar testi (Holm düzeltmesiyle) ve eşleştirilmiş bootstrap güven aralıklarıyla sınanmıştır. Ek görev olarak klasik modeller TTC-3600 haber konu sınıflandırma veri setinde de karşılaştırılmıştır. Bu görevde en iyi sonuç LinearSVC ile elde edilmiştir (test Macro-F1 = 0,938).
+Modellerin dayanıklılığı beş tür kontrollü gürültüye karşı ölçülmüştür: yazım hatası, Türkçe karakter kaybı, argo/kısaltma, harf uzatma ve emoji silme. Aileler doğruluğun yanında eğitim süresi, çıkarım hızı ve API maliyetiyle de karşılaştırılmış, hatalı örnekler metin özelliklerine göre incelenmiştir. Ayrıca eşleştirilmiş bir ironi test setiyle modellerin yüzeydeki kelimelere ne kadar dayandığı incelenmiştir. Modeller arasındaki farkların anlamlılığı McNemar testi (Holm düzeltmesiyle) ve eşleştirilmiş bootstrap güven aralıklarıyla sınanmıştır. Ek görev olarak klasik modeller TTC-3600 haber konu sınıflandırma veri setinde de karşılaştırılmıştır. Bu görevde en iyi sonuç LinearSVC ile elde edilmiştir (test Macro-F1 = 0,938).
 
 `[DOLDURULACAK: duygu analizinde en iyi model ve Macro-F1; gürültüye en dayanıklı aile; ironi testinin ana bulgusu — 2-3 cümle]`
 
@@ -31,7 +30,8 @@ Bu proje üç soruya yanıt arar:
 
 - **S1.** Klasik modeller, ince ayarlı bir Türkçe dil modeli (BERTurk) ve ince ayarsız bir büyük dil modeli aynı test kümesinde nasıl karşılaştırılır? Farklar istatistiksel olarak anlamlı mı?
 - **S2.** Her model ailesi hangi gürültü türüne karşı kırılgandır?
-- **S3.** Modeller, olumlu kelimelerle kurulmuş ironik cümleleri doğru sınıflandırabiliyor mu?
+- **S3.** Modeller, olumlu kelimelerle kurulmuş ironik cümleleri doğru sınıflandırabiliyor mu? Yanıldıklarında hata türleri aileler arasında farklı mı?
+- **S4.** İnce ayarlı model (BERTurk) ile ince ayarsız LLM arasında doğruluk, hız ve maliyet dengesi nasıldır?
 
 ## 2. Veri
 
@@ -57,6 +57,7 @@ Test kümesinin her metnine `src/trsent/noise.py` içindeki dönüşümler, sabi
 | `typo` | Harf yer değiştirme, silme, Türkçe Q klavyede komşu tuş ekleme veya değiştirme | 0,1 · 0,2 · 0,3 |
 | `asciify` | Türkçe karakter kaybı (ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u) | 0,5 · 1,0 |
 | `elongate` | Bir ünlünün 2-5 kez tekrarlanması ("güzeeeel") | 0,2 · 0,4 |
+| `slang` | Argo / kısaltma: sözlükten kısaltma (teşekkürler→tşk, tamam→tmm, değil→diil, bir→bi), "-yorum"→"-yom" (biliyorum→biliyom), soru ekinin bitişik yazılması (geldin mi→geldinmi). Kurala uymayan kelime değişmez; gerçek bozulma oranı verilen orandan düşüktür. | 0,5 · 1,0 |
 | `drop_emoji` | Bütün emojilerin silinmesi (yalnızca emoji içeren metinlerde) | — |
 
 `drop_emoji`, yalnızca emoji içeren alt kümenin **temiz** sonucuyla karşılaştırılır. Aksi hâlde emoji içermeyen metinler farkı yapay olarak küçültür.
@@ -130,7 +131,7 @@ Claude modeli (`claude-opus-5-5`) API üzerinden, ince ayar yapılmadan kullanı
   - Test kümesinin sınıf-dengeli bir alt örneklemi (sınıf başına 200 metin) kullanılır.
   - Gürültü deneyi yalnızca few-shot ayarıyla yapılır.
   - Bütün yanıtlar önbelleklenir.
-  - Kullanılan token sayıları `results/llm/test_ozet.csv` dosyasına yazılır.
+  - Kullanılan token sayıları ve bunlardan hesaplanan tahmini USD maliyet `results/llm/test_ozet.csv` dosyasına yazılır (§3.6).
 
 **Not:** Talimat ironiye açıkça dikkat çekmektedir. İroni testinde LLM'in bu açıdan diğer modellere göre ek bir yönlendirme aldığı göz önünde bulundurulmalıdır.
 
@@ -140,6 +141,25 @@ Claude modeli (`claude-opus-5-5`) API üzerinden, ince ayar yapılmadan kullanı
 - **McNemar testi:** İki modelin aynı örneklerdeki hataları, kesin (binom) McNemar testiyle karşılaştırılır. Bütün model çiftleri birlikte test edildiği için p-değerlerine Holm düzeltmesi uygulanır (α = 0,05).
 - **Bootstrap:** Her ailenin en iyi modelleri arasındaki Macro-F1 farkı için 2.000 tekrarlı eşleştirilmiş bootstrap ile %95 güven aralığı hesaplanır.
 - **LLM alt kümesi:** LLM test kümesinin bir alt örnekleminde değerlendirildiği için karşılaştırmalar iki kümede ayrı ayrı yapılır: tam test kümesi (klasik + BERTurk) ve LLM'in değerlendirildiği alt küme (bütün modeller).
+
+### 3.6 Doğruluk – hız – maliyet
+
+Her aile için `results/karsilastirma/verimlilik.csv` tablosunda şunlar yan yana verilir:
+
+- **Macro-F1:** ailenin kendi test kümesinde ve ortak karşılaştırma için LLM alt kümesinde.
+- **Eğitim süresi (s):** klasik modellerde ve BERTurk'te tam eğitim kümesinde ölçülür; LLM'de eğitim yoktur (0).
+- **Çıkarım süresi (ms/örnek):** klasik modeller ve BERTurk için toplu tahmin süresi / örnek sayısı. LLM için iki ölçü verilir: paralel isteklerle duvar saati (`cikarim_ms_ornek`) ve tek bir isteğin ortalama yanıt süresi (`gecikme_ms_ornek`).
+- **Maliyet (USD / 1.000 örnek):** LLM için API'nin bildirdiği girdi, çıktı ve önbellek token sayılarından, `llm_exp.py` içindeki fiyat tablosuyla hesaplanır. Önbellekten okunan yanıtlar da sayılır, böylece sonuç komutun kaç kez çalıştırıldığına bağlı değildir. Yerel modellerin API maliyeti yoktur; kullanılan donanım (CPU, Kaggle T4 GPU) ayrıca belirtilir.
+
+### 3.7 Hata analizi
+
+Karşılaştırma adımı (`python main.py compare`) her kümede şu çıktıları üretir:
+
+- **Sınıf bazında F1 grafiği** (`sinif_f1_*.png`) ve model × gerçek × tahmin **hata matrisi**.
+- **Hatalı örnekler:** her ailenin en iyi modeli için, her (gerçek, tahmin) karışıklık çiftinden en fazla 10 metin; aynı metne diğer ailelerin verdiği tahminlerle birlikte.
+- **Örtüşme:** ailelerin en iyi modellerinin hangi örneklerde birlikte doğru / yanlış olduğu ("BERTurk doğru, SVC yanlış" gibi desenlerin sayısı) ve hepsinin yanıldığı ortak hatalar.
+- **Metin özelliğine göre hata oranı:** emoji, harf uzatma, Türkçe karakter yokluğu, olumsuzluk ("değil", "yok", "hiç"), zıtlık bağlacı ("ama", "fakat", "rağmen"), argo/kısaltma, soru, çok kısa (≤ 5 kelime) ve uzun (≥ 30 kelime) metinlerde hata oranı, özelliğin olmadığı metinlerle karşılaştırılır.
+- **İroni hata türleri:** `yuzey_olumlu` (ironik cümleye olumlu: övgü kelimelerine kanma), `notr_kacis` (nötr deme) ve `asiri_olumsuz` (samimi cümleye olumsuz: ironi yokken ironi görme). Her cümle için kaç modelin yanıldığı da kaydedilir.
 
 ## 4. Deney düzeni ve yeniden üretilebilirlik
 
@@ -169,11 +189,15 @@ Bütün tablolar `reports/sonuclar.md` dosyasındadır. Bu bölüm o tablolardak
 
 `[DOLDURULACAK: sonuclar.md §3-5 — en iyi klasik yapılandırma ve CV Macro-F1; BERTurk CV ve test; LLM zero ve few-shot; anlamlı / anlamsız farklar (McNemar + Holm); bootstrap güven aralıkları]`
 
-`[DOLDURULACAK: sınıf bazında en çok karışan sınıf çifti — karmaşıklık matrisleri]`
+`[DOLDURULACAK: sınıf bazında en çok karışan sınıf çifti — karmaşıklık matrisleri ve sinif_f1 grafiği]`
+
+**Doğruluk – hız – maliyet (S4).** `[DOLDURULACAK: sonuclar.md §5b — BERTurk ve LLM_few Macro-F1 farkı; ms/örnek; LLM'in 1.000 örnek maliyeti; klasik modellerin bu tablodaki yeri]`
+
+**Hata analizi.** `[DOLDURULACAK: sonuclar.md §5c — hangi metin özelliğinde (olumsuzluk, zıtlık bağlacı, emoji…) hangi ailenin hata oranı belirgin biçimde artıyor; bütün ailelerin yanıldığı örneklerden 2-3 tanesi ve olası nedeni (etiket gürültüsü, ironi, karışık duygu)]`
 
 ### 5.3 Gürültü dayanıklılığı (S2)
 
-`[DOLDURULACAK: sonuclar.md §6 — her gürültü türünde en çok ve en az düşen aile; Türkçe karakter kaybının kelime ve karakter n-gram modellerine etkisi; yazım hatası oranı arttıkça düşüşün biçimi]`
+`[DOLDURULACAK: sonuclar.md §6 — her gürültü türünde en çok ve en az düşen aile; Türkçe karakter kaybının kelime ve karakter n-gram modellerine etkisi; yazım hatası oranı arttıkça düşüşün biçimi; argo/kısaltmada (slang) kelime modellerinin sözlük dışı kalan kelimelerden ne kadar etkilendiği]`
 
 Yorumlarken dikkat edilecek noktalar:
 - Karakter n-gram özellikleri, kelime bütünüyle değiştiğinde bile ortak alt dizileri yakalayabilir.
@@ -182,6 +206,8 @@ Yorumlarken dikkat edilecek noktalar:
 ### 5.4 İroni testi (S3)
 
 `[DOLDURULACAK: sonuclar.md §7 — her modelin samimi ve ironik doğruluğu; en büyük fark; ironik cümlelerde "olumlu" tahmin oranı; LLM'in talimat avantajı]`
+
+`[DOLDURULACAK: hata türleri tablosu — klasik modellerde yuzey_olumlu baskın mı; BERTurk ve LLM'de hangi tür öne çıkıyor; bütün modellerin yanıldığı cümleler]`
 
 ### 5.5 Ek görev: TTC-3600
 

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "trsent"
 version = "0.1.0"
-description = "Türkçe sosyal medya duygu analizi: ön işleme, klasik modeller, BERTurk/LLM karşılaştırması ve gürültü dayanıklılığı"
+description = "Sosyal medyada duygu ve gündem analizi: klasik modeller, BERTurk ve LLM'lerin gürültüye dayanıklılık karşılaştırması"
 requires-python = ">=3.10"
 dependencies = [
   "pandas>=1.5",
