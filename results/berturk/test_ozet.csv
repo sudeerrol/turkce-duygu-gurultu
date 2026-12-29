@@ -1,0 +1,2 @@
+model,aile,macro_f1,micro_f1,P_olumsuz,R_olumsuz,F1_olumsuz,P_notr,R_notr,F1_notr,P_olumlu,R_olumlu,F1_olumlu,fit_s,infer_ms_per_ex,cihaz,cfg_model_name,cfg_max_len,cfg_batch_size,cfg_lr,cfg_epochs,cfg_warmup_ratio,cfg_weight_decay,cfg_seed,cfg_train_limit,cfg_eval_limit
+BERTurk,transformer,0.9461593960553998,0.9461666666666667,0.9234642497482377,0.917,0.9202207727044657,0.9970014992503748,0.9975,0.9972506873281679,0.9180327868852459,0.924,0.9210067281335659,395.4999859679997,1.936002827666698,cuda,dbmdz/bert-base-turkish-cased,128,32,2e-05,3,0.1,0.01,42,,

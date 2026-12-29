@@ -1,0 +1,9 @@
+desen,n,oran
+"BERTurk:D, SVC_char:D, LLM_few:D",511,0.8516666666666667
+"BERTurk:D, SVC_char:D, LLM_few:Y",30,0.05
+"BERTurk:D, SVC_char:Y, LLM_few:D",17,0.028333333333333332
+"BERTurk:Y, SVC_char:Y, LLM_few:Y",15,0.025
+"BERTurk:Y, SVC_char:D, LLM_few:D",8,0.013333333333333334
+"BERTurk:D, SVC_char:Y, LLM_few:Y",7,0.011666666666666667
+"BERTurk:Y, SVC_char:Y, LLM_few:D",6,0.01
+"BERTurk:Y, SVC_char:D, LLM_few:Y",6,0.01

@@ -1,0 +1,5 @@
+desen,n,oran
+"BERTurk:D, SVC_wordchar:D",5418,0.903
+"BERTurk:D, SVC_wordchar:Y",259,0.043166666666666666
+"BERTurk:Y, SVC_wordchar:Y",183,0.0305
+"BERTurk:Y, SVC_wordchar:D",140,0.023333333333333334

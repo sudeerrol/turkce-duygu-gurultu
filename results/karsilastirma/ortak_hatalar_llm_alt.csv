@@ -1,0 +1,16 @@
+id,label,text,BERTurk,SVC_char,LLM_few
+4133,olumlu,,olumsuz,olumsuz,olumsuz
+4566,olumlu,,olumsuz,olumsuz,olumsuz
+347,olumsuz,,olumlu,olumlu,notr
+5574,olumlu,,olumsuz,olumsuz,olumsuz
+3127,olumsuz,,olumlu,olumlu,olumlu
+3845,olumsuz,,olumlu,notr,olumlu
+915,olumlu,,olumsuz,olumsuz,olumsuz
+758,olumsuz,,olumlu,olumlu,olumlu
+5737,olumlu,,olumsuz,olumsuz,olumsuz
+2631,olumsuz,,olumlu,olumlu,olumlu
+3748,olumsuz,,olumlu,olumlu,olumlu
+4507,olumlu,,olumsuz,olumsuz,olumsuz
+5352,olumlu,,olumsuz,olumsuz,notr
+1355,olumsuz,,olumlu,olumlu,olumlu
+3453,olumlu,,olumsuz,olumsuz,notr
