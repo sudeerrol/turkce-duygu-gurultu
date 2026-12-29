@@ -34,7 +34,7 @@ from ..preprocess import TRANSFORMER_CFG, preprocess_series
 
 log = logging.getLogger(__name__)
 
-DEFAULT_MODEL = "claude-opus-5-5"
+DEFAULT_MODEL = "claude-haiku-5-5"  # raporlanan sonuçlar bu modelle üretildi
 # Sunucu tarafı ret yedeği (refusal fallback) yalnızca bu modellerde var
 FALLBACK_MODELS = {"claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5", "claude-fable-5-2", "claude-fable-5-1"}
 FALLBACK_BETA = "server-side-fallback-2026-07-01"

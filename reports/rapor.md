@@ -6,6 +6,8 @@
 |---|---|---|
 | Sude Erol | 2309111107 | Ekip lideri |
 
+**GitHub:** https://github.com/sudeerrol/turkce-duygu-gurultu
+
 > Bu rapordaki bütün sayılar, deneylerin ürettiği `reports/sonuclar.md` dosyasından ve `results/` klasöründeki tablolardan alınmıştır.
 
 ---
@@ -209,6 +211,8 @@ Bütün tablolar `reports/sonuclar.md` dosyasındadır. Bu bölüm o tablolardak
 
 **Sınıflar arası karışma.** İnce ayarlı modellerde (BERTurk ve klasik modeller) nötr sınıf neredeyse hatasızdır (F1: BERTurk 0,997; kelime + karakter LinearSVC 0,993). Hataların çoğu olumlu ile olumsuz arasındadır: BERTurk'ün 323 hatasının 312'si bu iki sınıf arasındadır (163 olumsuz → olumlu, 149 olumlu → olumsuz). Yalnızca kelime kullanan modeller ayrıca nötre de kaçar: Bernoulli NB 315 olumsuz metni nötr olarak etiketlemiştir. LLM'de durum farklıdır. LLM'in nötr F1'i 0,918'dir ve olumlu ya da olumsuz metinleri sık sık nötr sayar (few-shot'ta 24 metin). Bunun olası nedeni şudur: ince ayarlı modeller nötr sınıfı Vikipedi üslubundan tanımayı öğrenir. LLM ise yalnızca talimattaki tanıma dayanır ve duygusu zayıf bir yorumu nötr sayabilir (`results/karsilastirma/sinif_f1_*.png`).
 
+![Sınıf bazında F1 (tam test kümesi)](../results/karsilastirma/sinif_f1_tum_test.png)
+
 **Doğruluk – hız – maliyet (S4).**
 
 | Model | Macro-F1 | Eğitim süresi | Çıkarım | 1.000 örnek maliyeti | Donanım |
@@ -256,6 +260,8 @@ Temiz test kümesine göre Macro-F1 düşüşü (pozitif = kötüleşme). Klasik
 | BERTurk | 0,003 | 0,011 | 0,025 | 0,006 | 0,017 | 0,007 | 0,022 | 0,000 | 0,004 |
 | LLM few-shot | 0,000 | −0,003 | 0,006 | 0,000 | 0,000 | −0,007 | 0,006 | −0,008 | −0,008 |
 
+![Gürültü türüne göre Macro-F1](../results/karsilastirma/gurultu_karsilastirma.png)
+
 - **Türkçe karakter kaybı:** En büyük tek düşüş burada görülür. Multinomial NB bütün karakterler düşürüldüğünde 0,124 puan kaybeder, çünkü "güzel" ile "guzel" onun için iki ayrı kelimedir ve "guzel" eğitimde hiç görülmemiştir. Karakter n-gram modelleri yalnızca 0,009-0,012 puan kaybeder: "uzel", "gü/gu" dışındaki ortak alt diziler korunur. BERTurk'ün kaybı da küçüktür (0,017), çünkü alt-kelime parçalayıcısı bilinmeyen kelimeyi tanıdık parçalara böler.
 - **Yazım hatası:** Oran arttıkça bütün eğitilmiş modellerde düşüş hızlanır (BERTurk: 0,003 → 0,011 → 0,025). Kelime modellerinde düşüş en büyüktür (Bernoulli NB 0,059); karakter n-gram modelleri en dayanıklı eğitilmiş modellerdir (0,011-0,013).
 - **Harf uzatma:** Klasik ön işleme uzatmayı iki harfe indirse de ("güzeeel" → "güzeel") kelime yine sözlük dışı kalır. Bu yüzden kelime modelleri belirgin biçimde etkilenir (Bernoulli NB 0,083). BERTurk'e ham metin verildiği için onun da kaybı fark edilir düzeydedir (0,022).
@@ -279,6 +285,8 @@ Yorumlarken dikkat edilecek noktalar:
 | LinearSVC, kelime + karakter | 0,90 | 0,30 | 0,60 | %70 | 7 / 30 |
 | LLM zero-shot | 0,97 | 1,00 | −0,03 | %0 | 29 / 30 |
 | LLM few-shot | 1,00 | 1,00 | 0,00 | %0 | 30 / 30 |
+
+![İroni testi: samimi ve ironik cümlelerde doğruluk](../results/ironi/ironi.png)
 
 - **Klasik modeller:** İronik cümlelerin en fazla üçte birini doğru sınıflandırmıştır. Samimi ve ironik doğruluk arasındaki fark 0,47-0,70 puandır. En büyük fark, temiz veride en iyi klasik modellerden biri olan karakter LinearSVC'dedir: bu model ironik cümlelerin %77'sini "olumlu" saymıştır. Temiz veride daha başarılı olmak, olumlu kelimelere daha güçlü tepki vermek anlamına gelebilir.
 - **LLM:** Zero-shot ve few-shot LLM 30 ironik cümlenin tamamını doğru sınıflandırmıştır. Ancak talimat ironiye açıkça dikkat çektiği için bu sonuç kısmen bu ek yönlendirmeden kaynaklanır.

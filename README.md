@@ -22,7 +22,7 @@ Ardından her modelin yazım hatası, Türkçe karakter kaybı (ş→s, ğ→g�
 
 ## 1. Gereksinimler
 
-- **Python 3.10 veya üzeri** (3.10 – 3.13 ile test edildi)
+- **Python 3.10 veya üzeri** (3.10 – 3.14 ile test edildi)
 - İnternet bağlantısı (veri seti Hugging Face'ten indirilir)
 - Ek bir sistem kütüphanesi gerekmez. Klasik model deneyleri yalnızca CPU ile çalışır.
 - BERTurk adımı için **NVIDIA GPU önerilir** (Kaggle notebook'u hazır). GPU olmadan `--quick` modunda CPU'da da çalışır. Raporlanan sonuçlar `results/` klasörüne yazılır ve repoya eklenir; değerlendirici bunları yeniden eğitmeden görebilir.
@@ -89,10 +89,10 @@ LLM adımı:
 ```bash
 python main.py llm --quick            # Deneme: sınıf başına 20 test metni, gürültüsüz (~120 istek)
 python main.py llm                    # Raporlanan deney: sınıf başına 200 metin + gürültülü kopyalar
-python main.py llm --model claude-haiku-5-5   # Daha ucuz model ile
+python main.py llm --model claude-opus-5-6    # Daha büyük (ve ~40 kat pahalı) bir model ile
 ```
 
-- Varsayılan model `claude-opus-5-5`, çaba (`--effort`) `low`. Yanıt, JSON şemasıyla üç etiketten birine sınırlandırılır.
+- Varsayılan model `claude-haiku-5-5` (raporlanan sonuçlar bununla üretildi; tam deney yaklaşık 0,1 $ tutar), çaba (`--effort`) `low`. Yanıt, JSON şemasıyla üç etiketten birine sınırlandırılır.
 - Few-shot örnekleri eğitim kümesinden sabit tohumla seçilir (sınıf başına 3, `--k-shot`) ve `results/llm/few_shot_ornekleri.json` dosyasına yazılır.
 - API ücretli olduğu için test kümesinin sınıf-dengeli bir alt örneklemi kullanılır (`--n-test`, sınıf başına). Gürültü deneyi yalnızca few-shot ayarıyla yapılır; `--no-noise` ile atlanabilir. Komut başlarken planlanan istek sayısını yazar.
 - Yanıtlar `data/llm_cache.jsonl` dosyasında önbelleklenir: komut yarıda kalırsa ya da yeniden çalıştırılırsa aynı metinler için tekrar ücret ödenmez.
@@ -171,7 +171,7 @@ requirements.txt           Bağımlılıklar
 pyproject.toml             Paket tanımı (pip install -e . ile kurulabilir)
 src/trsent/
   preprocess.py            Ön işleme hattı: mention/URL maskeleme, harf uzatma, hashtag, emoji, Türkçe I/İ
-  noise.py                 Kontrollü gürültü enjeksiyonu: typo, asciify, elongate, drop_emoji
+  noise.py                 Kontrollü gürültü enjeksiyonu: typo, asciify, slang, elongate, drop_emoji
   data.py                  Veri yükleme, sabit bölünme
   classical.py             TF-IDF (kelime/karakter), χ² / MI seçimi, MNB / BNB / LinearSVC
   evaluate.py              Macro/Micro-F1, sınıf bazlı metrikler, McNemar + Holm, bootstrap GA, confusion matrix
@@ -183,7 +183,7 @@ src/trsent/
 resources/                 İroni test seti (ironi_test.csv)
 notebooks/                 GPU gerektiren adımlar için Kaggle notebook'ları (yalnızca main.py'yi çağırır)
 results/                   Deney çıktıları (CSV, PNG): raporlanan sayılar buradadır
-reports/rapor.md           Teknik proje raporu
+reports/rapor.md           Teknik proje raporu (PDF: reports/rapor.pdf)
 reports/sonuclar.md        Otomatik üretilen sonuç tabloları (python main.py report)
 tests/                     Birim testleri
 ```
@@ -192,7 +192,23 @@ tests/                     Birim testleri
 
 Bütün sonuç tabloları [`reports/sonuclar.md`](reports/sonuclar.md) dosyasındadır; yöntem ve tartışma [`reports/rapor.md`](reports/rapor.md) dosyasındadır.
 
-_(Duygu analizi sonuçları, deneyler tam veriyle çalıştırıldıktan sonra eklenecek.)_
+### Duygu analizi
+
+| Model | Test Macro-F1 | LLM alt kümesi (600 metin) | Gürültüde en büyük düşüş | İroni: ironik cümle doğruluğu |
+|---|---|---|---|---|
+| BERTurk | **0.946** | **0.942** | 0.025 (typo 0.3) | — |
+| LinearSVC, kelime + karakter | 0.926 | 0.908 | 0.013 (typo 0.3) | 0.30 |
+| LinearSVC, karakter | 0.922 | 0.925 | 0.012 (asciify 1.0) | 0.23 |
+| LinearSVC, kelime | 0.902 | 0.884 | 0.053 (elongate 0.4) | 0.23 |
+| Multinomial NB | 0.879 | 0.884 | 0.124 (asciify 1.0) | 0.33 |
+| Bernoulli NB | 0.814 | 0.789 | 0.083 (elongate 0.4) | 0.00 |
+| LLM few-shot (Claude Haiku 5.5) | — | 0.903 | 0.006 | 1.00 |
+| LLM zero-shot (Claude Haiku 5.5) | — | 0.892 | — | 1.00 |
+
+- BERTurk, en iyi klasik modelden (+0.020, %95 GA 0.013 – 0.027) ve few-shot LLM'den (+0.039, %95 GA 0.016 – 0.062) anlamlı biçimde iyidir (McNemar + Holm).
+- Kelime tabanlı modeller Türkçe karakter kaybına ve harf uzatmaya karşı kırılgandır; karakter n-gram modelleri, BERTurk ve LLM dayanıklıdır.
+- Klasik modeller ironik cümlelerin çoğunu yüzeydeki olumlu kelimeler yüzünden "olumlu" sayar. BERTurk Kaggle'da eğitildiği için ironi testine alınamamıştır.
+- Doğruluk – hız – maliyet: LinearSVC 5 s eğitim, 0.14 ms/örnek (CPU); BERTurk 6.6 dk eğitim, 1.9 ms/örnek (T4 GPU); LLM eğitimsiz, ~0.7 s/istek, 1.000 örnek ≈ 0.03 $.
 
 ### TTC-3600 konu sınıflandırma (ek görev)
 
@@ -218,4 +234,4 @@ Her model için 5-katlı CV'de en iyi ayar seçildi, %20'lik test kümesinde de�
 | API anahtarı şablonu | `.env.example` (boş değerle) | `test_env_files` |
 | Bağımlılıklar tam | `requirements.txt`, `pyproject.toml` | `test_imports_are_in_requirements`, `test_requirements_match_pyproject` |
 | Sonuçlar repoda | `results/`, `reports/sonuclar.md` | — |
-| Rapor | `reports/rapor.md` | — |
+| Rapor | `reports/rapor.md`, `reports/rapor.pdf` | — |

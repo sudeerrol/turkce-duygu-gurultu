@@ -51,7 +51,7 @@ def build_parser() -> argparse.ArgumentParser:
     bp.add_argument("--cv", action="store_true", help="Ayrıca 5-katlı çapraz doğrulama yap (5x süre)")
     lp = sub.add_parser("llm", help="Claude API ile zero/few-shot sınıflandırma (ücretli API)")
     _common(lp)
-    lp.add_argument("--model", default=None, help="Claude modeli (varsayılan: claude-opus-5-5)")
+    lp.add_argument("--model", default=None, help="Claude modeli (varsayılan: claude-haiku-5-5)")
     lp.add_argument("--effort", default=None, choices=["low", "medium", "high", "xhigh", "max"])
     lp.add_argument("--n-test", type=int, default=None,
                     help="Sınıf başına test örneği (varsayılan 200; --quick ile 20)")
@@ -64,7 +64,7 @@ def build_parser() -> argparse.ArgumentParser:
     ip = sub.add_parser("ironi", help="İroni testi (kayıtlı modeller; --llm ile Claude da)")
     ip.add_argument("--root", default=".")
     ip.add_argument("--llm", action="store_true", help="Claude ile zero/few-shot da değerlendir (ücretli API)")
-    ip.add_argument("--model", default=None, help="--llm için Claude modeli (varsayılan: claude-opus-5-5)")
+    ip.add_argument("--model", default=None, help="--llm için Claude modeli (varsayılan: claude-haiku-5-5)")
     ip.add_argument("--effort", default=None, choices=["low", "medium", "high", "xhigh", "max"])
     ip.add_argument("--kayitli", action="store_true",
                     help="Model çalıştırma; results/ironi/tahminler.csv'den tabloları yeniden üret")
