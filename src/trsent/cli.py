@@ -51,7 +51,7 @@ def build_parser() -> argparse.ArgumentParser:
     bp.add_argument("--cv", action="store_true", help="Ayrıca 5-katlı çapraz doğrulama yap (5x süre)")
     lp = sub.add_parser("llm", help="Claude API ile zero/few-shot sınıflandırma (ücretli API)")
     _common(lp)
-    lp.add_argument("--model", default=None, help="Claude modeli (varsayılan: claude-opus-5-5)")
+    lp.add_argument("--model", default=None, help="Claude modeli (varsayılan: claude-haiku-5-5)")
     lp.add_argument("--effort", default=None, choices=["low", "medium", "high", "xhigh", "max"])
     lp.add_argument("--n-test", type=int, default=None,
                     help="Sınıf başına test örneği (varsayılan 200; --quick ile 20)")
@@ -64,8 +64,12 @@ def build_parser() -> argparse.ArgumentParser:
     ip = sub.add_parser("ironi", help="İroni testi (kayıtlı modeller; --llm ile Claude da)")
     ip.add_argument("--root", default=".")
     ip.add_argument("--llm", action="store_true", help="Claude ile zero/few-shot da değerlendir (ücretli API)")
-    ip.add_argument("--model", default=None, help="--llm için Claude modeli (varsayılan: claude-opus-5-5)")
+    ip.add_argument("--model", default=None, help="--llm için Claude modeli (varsayılan: claude-haiku-5-5)")
     ip.add_argument("--effort", default=None, choices=["low", "medium", "high", "xhigh", "max"])
+    ip.add_argument("--kayitli", action="store_true",
+                    help="Model çalıştırma; results/ironi/tahminler.csv'den tabloları yeniden üret")
+    ip.add_argument("--ekle", nargs="*", default=None,
+                    help="--kayitli ile: başka makinede üretilmiş tahminler.csv dosyalarını ekle (ör. Kaggle BERTurk)")
     tp = sub.add_parser("ttc", help="TTC-3600 konu sınıflandırma (veri SourceForge'dan indirilir)")
     tp.add_argument("--root", default="."); tp.add_argument("--quick", action="store_true")
     tp.add_argument("--seed", type=int, default=42)
@@ -128,6 +132,8 @@ def main(argv=None) -> int:
         return 0 if compare_exp.run(paths, args.n_boot, args.seed) else 1
     if args.cmd == "ironi":
         from .experiments import irony_exp
+        if args.kayitli:
+            return 0 if irony_exp.rebuild(paths, args.ekle) is not None else 1
         lcfg = None
         if args.llm:
             import os

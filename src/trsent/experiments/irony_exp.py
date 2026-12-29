@@ -22,6 +22,7 @@ import logging
 import pandas as pd
 
 from ..config import Paths
+from ..data import LABELS
 from ..evaluate import metrics
 from ..preprocess import TRANSFORMER_CFG, preprocess_series
 
@@ -61,6 +62,7 @@ def error_table(df: pd.DataFrame, models: list[str]) -> tuple[pd.DataFrame, pd.D
 def summarize(df: pd.DataFrame, models: list[str]) -> pd.DataFrame:
     rows = []
     ir, sa = df[df["ironik"] == 1], df[df["ironik"] == 0]
+    present = [l for l in LABELS if l in set(df["label"])]
     for m in models:
         ok = df[m] == df["label"]
         both = ok.groupby(df["cift"]).all()
@@ -71,7 +73,9 @@ def summarize(df: pd.DataFrame, models: list[str]) -> pd.DataFrame:
                      "ironikte_notr_orani": float((ir[m] == "notr").mean()),
                      "samimide_olumsuz_orani": float((sa[m] == "olumsuz").mean()),
                      "cift_ikisi_dogru": float(both.mean()),
-                     "macro_f1": metrics(df["label"], df[m])["macro_f1"]})
+                     # sette nötr örnek yok: Macro-F1 yalnızca setteki sınıflar (olumlu, olumsuz) üzerinden;
+                     # "notr" tahminleri ilgili sınıfta kaçırılmış örnek sayılır
+                     "macro_f1": metrics(df["label"], df[m], labels=present)["macro_f1"]})
     out = pd.DataFrame(rows)
     out["fark_samimi_eksi_ironik"] = out["dogruluk_samimi"] - out["dogruluk_ironik"]
     return out
@@ -116,8 +120,37 @@ def run(paths: Paths, lcfg=None, irony_file=None, client=None) -> pd.DataFrame |
         return None
     for name, p in preds.items():
         df[name] = p
+    return write_outputs(paths, df, list(preds))
+
+
+BASE_COLS = ["id", "cift", "ironik", "label", "text"]
+
+
+def rebuild(paths: Paths, extra: list[str] | None = None) -> pd.DataFrame | None:
+    """Kayıtlı tahminler.csv dosyasından tabloları yeniden üretir (model ve API gerekmez).
+    `extra`: başka bir makinede (ör. Kaggle'da BERTurk ile) üretilmiş tahminler.csv dosyaları;
+    model sütunları id üzerinden eklenir."""
+    path = paths.results / "ironi" / "tahminler.csv"
+    if not path.exists():
+        log.error("Kayıtlı tahmin yok: %s", path)
+        return None
+    df = pd.read_csv(path)
+    for f in extra or []:
+        e = pd.read_csv(f)
+        new = [c for c in e.columns if c not in BASE_COLS]
+        df = df.drop(columns=[c for c in new if c in df.columns]).merge(e[["id", *new]], on="id", how="left")
+    models = [c for c in df.columns if c not in BASE_COLS]
+    return write_outputs(paths, df, models)
+
+
+def write_outputs(paths: Paths, df: pd.DataFrame, models: list[str]) -> pd.DataFrame:
+    # klasik → BERTurk → LLM sırası
+    order = {"klasik": 0, "transformer": 1, "llm": 2}
+    from .compare_exp import family
+    models = sorted(models, key=lambda m: order[family(m)])
     out = paths.res("ironi")
-    df.to_csv(out / "tahminler.csv", index=False)
+    df[[c for c in BASE_COLS if c in df.columns] + models].to_csv(out / "tahminler.csv", index=False)
+    preds = dict.fromkeys(models)
     summ = summarize(df, list(preds))
     summ.to_csv(out / "ironi_ozet.csv", index=False)
     log.info("İroni testi (%d çift):\n%s", df["cift"].nunique(), summ.round(3).to_string(index=False))

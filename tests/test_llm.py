@@ -38,7 +38,14 @@ class FakeClient:
 
 
 def test_classifier_parse_cache_and_fallback(tmp_path):
-    cfg = llm_exp.LLMConfig(workers=2)
+    # varsayılan Haiku'da sunucu taraflı fallback yok; Opus'ta istek fallback ile gönderilir
+    assert llm_exp.LLMConfig().model == "claude-haiku-5-5"
+    haiku = FakeClient()
+    llm_exp.LLMClassifier(llm_exp.LLMConfig(workers=1), client=haiku, cache_path=tmp_path / "h.jsonl").predict(
+        ["çok güzel"], llm_exp.build_system(None))
+    assert "betas" not in haiku.calls[0] and "fallbacks" not in haiku.calls[0]
+
+    cfg = llm_exp.LLMConfig(model="claude-opus-5-5", workers=2)
     client = FakeClient()
     clf = llm_exp.LLMClassifier(cfg, client=client, cache_path=tmp_path / "c.jsonl")
     labels, status = clf.predict(["çok güzel", "berbat", "REFUSE bu"], llm_exp.build_system(None))

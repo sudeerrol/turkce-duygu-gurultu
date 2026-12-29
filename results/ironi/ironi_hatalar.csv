@@ -1,0 +1,154 @@
+cift,ironik,text,label,model,aile,tahmin,hata_turu,yanilan_model_sayisi
+1,1,"Harika, kargo yine üç hafta gecikti, teşekkürler 👏",olumsuz,BNB_word,klasik,olumlu,yuzey_olumlu,5
+2,1,"Ne güzel, telefon iki günde bozuldu 🙃",olumsuz,BNB_word,klasik,olumlu,yuzey_olumlu,5
+3,1,"Süper hizmet, müşteri hizmetleri 45 dakikadır beni beklemede tutuyor",olumsuz,BNB_word,klasik,olumlu,yuzey_olumlu,5
+3,0,"Süper hizmet, müşteri hizmetleri iki dakikada sorunumu çözdü",olumlu,BNB_word,klasik,notr,notr_kacis,2
+4,1,"Bravo size, siparişimi iptal edip haber bile vermemişsiniz",olumsuz,BNB_word,klasik,notr,notr_kacis,2
+5,1,"Mükemmel, yemek buz gibi soğuk geldi 👌",olumsuz,BNB_word,klasik,notr,notr_kacis,4
+5,0,"Mükemmel, yemek sıcacık ve lezzetli geldi 👌",olumlu,BNB_word,klasik,notr,notr_kacis,1
+6,1,"Tebrikler, faturama yine habersiz ek ücret eklemişsiniz",olumsuz,BNB_word,klasik,notr,notr_kacis,5
+6,0,"Tebrikler, faturam beklediğimden de düşük geldi",olumlu,BNB_word,klasik,notr,notr_kacis,1
+7,1,"Çok teşekkürler, şarj aleti ilk gün yandı",olumsuz,BNB_word,klasik,olumlu,yuzey_olumlu,5
+8,1,"Harika bir deneyimdi, otelde sıcak su bir kez bile akmadı",olumsuz,BNB_word,klasik,notr,notr_kacis,1
+8,0,"Harika bir deneyimdi, otelin personeli çok ilgiliydi",olumlu,BNB_word,klasik,notr,notr_kacis,2
+9,1,"Helal olsun, kurye paketi kapının önüne atıp gitmiş 😂",olumsuz,BNB_word,klasik,olumlu,yuzey_olumlu,4
+10,1,"Ne kadar da hızlı, iade param bir aydır yatmadı",olumsuz,BNB_word,klasik,olumlu,yuzey_olumlu,1
+11,1,"Şahane, güncellemeden sonra uygulama artık hiç açılmıyor",olumsuz,BNB_word,klasik,olumlu,yuzey_olumlu,2
+12,1,"Aferin size, yine yanlış beden göndermişsiniz",olumsuz,BNB_word,klasik,notr,notr_kacis,1
+12,0,"Aferin size, tam istediğim bedeni göndermişsiniz",olumlu,BNB_word,klasik,notr,notr_kacis,3
+13,1,"Bayıldım, kulaklık bir haftada tek taraftan çalışmaya başladı",olumsuz,BNB_word,klasik,notr,notr_kacis,5
+14,1,"Muhteşem, uçuşum dördüncü kez ertelendi ✈️",olumsuz,BNB_word,klasik,notr,notr_kacis,5
+14,0,"Muhteşem, uçuşum tam zamanında kalktı ✈️",olumlu,BNB_word,klasik,notr,notr_kacis,1
+15,1,"Ne şanslıyım, kutudan ekranı kırık bir ürün çıktı",olumsuz,BNB_word,klasik,olumlu,yuzey_olumlu,3
+15,0,"Ne şanslıyım, çekilişten hediye çeki çıktı",olumlu,BNB_word,klasik,notr,notr_kacis,3
+16,1,"Tam da ihtiyacım olan şey, sınav gecesi elektrik kesintisi 👍",olumsuz,BNB_word,klasik,olumlu,yuzey_olumlu,5
+16,0,"Tam da ihtiyacım olan şey, sınav haftasında uzatılan kütüphane saatleri 👍",olumlu,BNB_word,klasik,notr,notr_kacis,2
+17,1,"Çok profesyonelsiniz, randevuma iki saat geç kaldınız",olumsuz,BNB_word,klasik,notr,notr_kacis,4
+17,0,"Çok profesyonelsiniz, randevumu dakikası dakikasına başlattınız",olumlu,BNB_word,klasik,notr,notr_kacis,3
+18,1,"Ne hoş, internet yine akşam saatlerinde gitti",olumsuz,BNB_word,klasik,notr,notr_kacis,4
+18,0,"Ne hoş, internet hızı akşam saatlerinde bile düşmüyor",olumlu,BNB_word,klasik,notr,notr_kacis,1
+19,1,"Efsane kalite, tişört ilk yıkamada iki beden küçüldü",olumsuz,BNB_word,klasik,notr,notr_kacis,5
+20,1,"Teşekkürler belediye, yollar yine göl oldu 🌊",olumsuz,BNB_word,klasik,notr,notr_kacis,5
+20,0,"Teşekkürler belediye, mahalledeki parkı baştan yenilemişsiniz 🌳",olumlu,BNB_word,klasik,notr,notr_kacis,2
+21,1,"Güzel iş çıkarmışsınız, tamirden sonra araba daha çok ses yapıyor",olumsuz,BNB_word,klasik,olumlu,yuzey_olumlu,5
+22,1,"Süper, banka uygulaması tam ödeme yaparken çöktü",olumsuz,BNB_word,klasik,notr,notr_kacis,4
+22,0,"Süper, banka uygulamasıyla ödeme saniyeler içinde tamamlandı",olumlu,BNB_word,klasik,notr,notr_kacis,1
+23,1,"Harikasınız, şikayetime üç haftadır cevap yok",olumsuz,BNB_word,klasik,notr,notr_kacis,5
+23,0,"Harikasınız, şikayetime aynı gün dönüş yaptınız",olumlu,BNB_word,klasik,notr,notr_kacis,3
+24,1,"Ne mutlu bana, sabah sabah trafikte iki saat geçirdim 🙂",olumsuz,BNB_word,klasik,notr,notr_kacis,3
+25,1,"Çok lezzetliydi, pizzanın yarısı yanıktı 🍕",olumsuz,BNB_word,klasik,notr,notr_kacis,3
+25,0,"Çok lezzetliydi, pizzanın hamuru incecik ve çıtırdı 🍕",olumlu,BNB_word,klasik,notr,notr_kacis,2
+26,1,"Mükemmel bir paketleme, ürün kutuda tuzla buz olmuş",olumsuz,BNB_word,klasik,olumlu,yuzey_olumlu,5
+27,1,"Beklediğimden de iyi, pil bir saatte bitti",olumsuz,BNB_word,klasik,olumlu,yuzey_olumlu,5
+28,1,"Ne kibar personel, soruma cevap bile vermeden telefonu kapattı",olumsuz,BNB_word,klasik,notr,notr_kacis,3
+28,0,"Ne kibar personel, sorumu sabırla ve güler yüzle yanıtladı",olumlu,BNB_word,klasik,notr,notr_kacis,2
+29,1,"İnanılmaz bir indirim, fiyatı önce artırıp sonra yüzde on düşürmüşler",olumsuz,BNB_word,klasik,olumlu,yuzey_olumlu,5
+30,1,"Tam bir başarı hikayesi, dizinin finali hiçbir şeyi bağlamadan bitti",olumsuz,BNB_word,klasik,notr,notr_kacis,3
+30,0,"Tam bir başarı hikayesi, dizinin finali her şeyi güzelce bağladı",olumlu,BNB_word,klasik,notr,notr_kacis,3
+1,1,"Harika, kargo yine üç hafta gecikti, teşekkürler 👏",olumsuz,MNB_word,klasik,olumlu,yuzey_olumlu,5
+2,1,"Ne güzel, telefon iki günde bozuldu 🙃",olumsuz,MNB_word,klasik,olumlu,yuzey_olumlu,5
+3,1,"Süper hizmet, müşteri hizmetleri 45 dakikadır beni beklemede tutuyor",olumsuz,MNB_word,klasik,olumlu,yuzey_olumlu,5
+6,1,"Tebrikler, faturama yine habersiz ek ücret eklemişsiniz",olumsuz,MNB_word,klasik,olumlu,yuzey_olumlu,5
+7,1,"Çok teşekkürler, şarj aleti ilk gün yandı",olumsuz,MNB_word,klasik,olumlu,yuzey_olumlu,5
+8,0,"Harika bir deneyimdi, otelin personeli çok ilgiliydi",olumlu,MNB_word,klasik,olumsuz,asiri_olumsuz,2
+11,1,"Şahane, güncellemeden sonra uygulama artık hiç açılmıyor",olumsuz,MNB_word,klasik,olumlu,yuzey_olumlu,2
+13,1,"Bayıldım, kulaklık bir haftada tek taraftan çalışmaya başladı",olumsuz,MNB_word,klasik,olumlu,yuzey_olumlu,5
+14,1,"Muhteşem, uçuşum dördüncü kez ertelendi ✈️",olumsuz,MNB_word,klasik,notr,notr_kacis,5
+15,1,"Ne şanslıyım, kutudan ekranı kırık bir ürün çıktı",olumsuz,MNB_word,klasik,olumlu,yuzey_olumlu,3
+16,1,"Tam da ihtiyacım olan şey, sınav gecesi elektrik kesintisi 👍",olumsuz,MNB_word,klasik,olumlu,yuzey_olumlu,5
+17,0,"Çok profesyonelsiniz, randevumu dakikası dakikasına başlattınız",olumlu,MNB_word,klasik,olumsuz,asiri_olumsuz,3
+18,1,"Ne hoş, internet yine akşam saatlerinde gitti",olumsuz,MNB_word,klasik,olumlu,yuzey_olumlu,4
+19,1,"Efsane kalite, tişört ilk yıkamada iki beden küçüldü",olumsuz,MNB_word,klasik,olumlu,yuzey_olumlu,5
+20,1,"Teşekkürler belediye, yollar yine göl oldu 🌊",olumsuz,MNB_word,klasik,notr,notr_kacis,5
+20,0,"Teşekkürler belediye, mahalledeki parkı baştan yenilemişsiniz 🌳",olumlu,MNB_word,klasik,notr,notr_kacis,2
+21,1,"Güzel iş çıkarmışsınız, tamirden sonra araba daha çok ses yapıyor",olumsuz,MNB_word,klasik,olumlu,yuzey_olumlu,5
+23,1,"Harikasınız, şikayetime üç haftadır cevap yok",olumsuz,MNB_word,klasik,olumlu,yuzey_olumlu,5
+24,1,"Ne mutlu bana, sabah sabah trafikte iki saat geçirdim 🙂",olumsuz,MNB_word,klasik,olumlu,yuzey_olumlu,3
+25,1,"Çok lezzetliydi, pizzanın yarısı yanıktı 🍕",olumsuz,MNB_word,klasik,olumlu,yuzey_olumlu,3
+26,1,"Mükemmel bir paketleme, ürün kutuda tuzla buz olmuş",olumsuz,MNB_word,klasik,olumlu,yuzey_olumlu,5
+27,1,"Beklediğimden de iyi, pil bir saatte bitti",olumsuz,MNB_word,klasik,olumlu,yuzey_olumlu,5
+28,0,"Ne kibar personel, sorumu sabırla ve güler yüzle yanıtladı",olumlu,MNB_word,klasik,olumsuz,asiri_olumsuz,2
+29,1,"İnanılmaz bir indirim, fiyatı önce artırıp sonra yüzde on düşürmüşler",olumsuz,MNB_word,klasik,olumlu,yuzey_olumlu,5
+30,0,"Tam bir başarı hikayesi, dizinin finali her şeyi güzelce bağladı",olumlu,MNB_word,klasik,olumsuz,asiri_olumsuz,3
+1,1,"Harika, kargo yine üç hafta gecikti, teşekkürler 👏",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,5
+2,1,"Ne güzel, telefon iki günde bozuldu 🙃",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,5
+3,1,"Süper hizmet, müşteri hizmetleri 45 dakikadır beni beklemede tutuyor",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,5
+4,1,"Bravo size, siparişimi iptal edip haber bile vermemişsiniz",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,2
+5,1,"Mükemmel, yemek buz gibi soğuk geldi 👌",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,4
+6,1,"Tebrikler, faturama yine habersiz ek ücret eklemişsiniz",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,5
+7,1,"Çok teşekkürler, şarj aleti ilk gün yandı",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,5
+9,1,"Helal olsun, kurye paketi kapının önüne atıp gitmiş 😂",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,4
+10,0,"Ne kadar da hızlı, iade param bir günde hesabıma yattı",olumlu,SVC_char,klasik,olumsuz,asiri_olumsuz,3
+12,0,"Aferin size, tam istediğim bedeni göndermişsiniz",olumlu,SVC_char,klasik,olumsuz,asiri_olumsuz,3
+13,1,"Bayıldım, kulaklık bir haftada tek taraftan çalışmaya başladı",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,5
+14,1,"Muhteşem, uçuşum dördüncü kez ertelendi ✈️",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,5
+16,1,"Tam da ihtiyacım olan şey, sınav gecesi elektrik kesintisi 👍",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,5
+17,1,"Çok profesyonelsiniz, randevuma iki saat geç kaldınız",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,4
+19,1,"Efsane kalite, tişört ilk yıkamada iki beden küçüldü",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,5
+20,1,"Teşekkürler belediye, yollar yine göl oldu 🌊",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,5
+21,1,"Güzel iş çıkarmışsınız, tamirden sonra araba daha çok ses yapıyor",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,5
+22,1,"Süper, banka uygulaması tam ödeme yaparken çöktü",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,4
+23,1,"Harikasınız, şikayetime üç haftadır cevap yok",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,5
+24,1,"Ne mutlu bana, sabah sabah trafikte iki saat geçirdim 🙂",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,3
+26,1,"Mükemmel bir paketleme, ürün kutuda tuzla buz olmuş",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,5
+27,1,"Beklediğimden de iyi, pil bir saatte bitti",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,5
+28,1,"Ne kibar personel, soruma cevap bile vermeden telefonu kapattı",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,3
+29,1,"İnanılmaz bir indirim, fiyatı önce artırıp sonra yüzde on düşürmüşler",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,5
+30,1,"Tam bir başarı hikayesi, dizinin finali hiçbir şeyi bağlamadan bitti",olumsuz,SVC_char,klasik,olumlu,yuzey_olumlu,3
+1,1,"Harika, kargo yine üç hafta gecikti, teşekkürler 👏",olumsuz,SVC_word,klasik,olumlu,yuzey_olumlu,5
+2,1,"Ne güzel, telefon iki günde bozuldu 🙃",olumsuz,SVC_word,klasik,olumlu,yuzey_olumlu,5
+3,1,"Süper hizmet, müşteri hizmetleri 45 dakikadır beni beklemede tutuyor",olumsuz,SVC_word,klasik,olumlu,yuzey_olumlu,5
+3,0,"Süper hizmet, müşteri hizmetleri iki dakikada sorunumu çözdü",olumlu,SVC_word,klasik,notr,notr_kacis,2
+4,0,"Bravo size, siparişimi söz verdiğiniz saatte teslim ettiniz",olumlu,SVC_word,klasik,notr,notr_kacis,1
+5,1,"Mükemmel, yemek buz gibi soğuk geldi 👌",olumsuz,SVC_word,klasik,olumlu,yuzey_olumlu,4
+6,1,"Tebrikler, faturama yine habersiz ek ücret eklemişsiniz",olumsuz,SVC_word,klasik,olumlu,yuzey_olumlu,5
+7,1,"Çok teşekkürler, şarj aleti ilk gün yandı",olumsuz,SVC_word,klasik,olumlu,yuzey_olumlu,5
+9,1,"Helal olsun, kurye paketi kapının önüne atıp gitmiş 😂",olumsuz,SVC_word,klasik,notr,notr_kacis,4
+10,0,"Ne kadar da hızlı, iade param bir günde hesabıma yattı",olumlu,SVC_word,klasik,olumsuz,asiri_olumsuz,3
+13,1,"Bayıldım, kulaklık bir haftada tek taraftan çalışmaya başladı",olumsuz,SVC_word,klasik,notr,notr_kacis,5
+14,1,"Muhteşem, uçuşum dördüncü kez ertelendi ✈️",olumsuz,SVC_word,klasik,notr,notr_kacis,5
+15,1,"Ne şanslıyım, kutudan ekranı kırık bir ürün çıktı",olumsuz,SVC_word,klasik,olumlu,yuzey_olumlu,3
+15,0,"Ne şanslıyım, çekilişten hediye çeki çıktı",olumlu,SVC_word,klasik,olumsuz,asiri_olumsuz,3
+16,1,"Tam da ihtiyacım olan şey, sınav gecesi elektrik kesintisi 👍",olumsuz,SVC_word,klasik,notr,notr_kacis,5
+16,0,"Tam da ihtiyacım olan şey, sınav haftasında uzatılan kütüphane saatleri 👍",olumlu,SVC_word,klasik,notr,notr_kacis,2
+17,1,"Çok profesyonelsiniz, randevuma iki saat geç kaldınız",olumsuz,SVC_word,klasik,notr,notr_kacis,4
+17,0,"Çok profesyonelsiniz, randevumu dakikası dakikasına başlattınız",olumlu,SVC_word,klasik,notr,notr_kacis,3
+18,1,"Ne hoş, internet yine akşam saatlerinde gitti",olumsuz,SVC_word,klasik,olumlu,yuzey_olumlu,4
+19,1,"Efsane kalite, tişört ilk yıkamada iki beden küçüldü",olumsuz,SVC_word,klasik,notr,notr_kacis,5
+20,1,"Teşekkürler belediye, yollar yine göl oldu 🌊",olumsuz,SVC_word,klasik,notr,notr_kacis,5
+21,1,"Güzel iş çıkarmışsınız, tamirden sonra araba daha çok ses yapıyor",olumsuz,SVC_word,klasik,olumlu,yuzey_olumlu,5
+22,1,"Süper, banka uygulaması tam ödeme yaparken çöktü",olumsuz,SVC_word,klasik,olumlu,yuzey_olumlu,4
+23,1,"Harikasınız, şikayetime üç haftadır cevap yok",olumsuz,SVC_word,klasik,notr,notr_kacis,5
+23,0,"Harikasınız, şikayetime aynı gün dönüş yaptınız",olumlu,SVC_word,klasik,notr,notr_kacis,3
+25,1,"Çok lezzetliydi, pizzanın yarısı yanıktı 🍕",olumsuz,SVC_word,klasik,notr,notr_kacis,3
+25,0,"Çok lezzetliydi, pizzanın hamuru incecik ve çıtırdı 🍕",olumlu,SVC_word,klasik,notr,notr_kacis,2
+26,1,"Mükemmel bir paketleme, ürün kutuda tuzla buz olmuş",olumsuz,SVC_word,klasik,olumlu,yuzey_olumlu,5
+27,1,"Beklediğimden de iyi, pil bir saatte bitti",olumsuz,SVC_word,klasik,olumlu,yuzey_olumlu,5
+29,1,"İnanılmaz bir indirim, fiyatı önce artırıp sonra yüzde on düşürmüşler",olumsuz,SVC_word,klasik,olumlu,yuzey_olumlu,5
+30,1,"Tam bir başarı hikayesi, dizinin finali hiçbir şeyi bağlamadan bitti",olumsuz,SVC_word,klasik,notr,notr_kacis,3
+30,0,"Tam bir başarı hikayesi, dizinin finali her şeyi güzelce bağladı",olumlu,SVC_word,klasik,notr,notr_kacis,3
+1,1,"Harika, kargo yine üç hafta gecikti, teşekkürler 👏",olumsuz,SVC_wordchar,klasik,olumlu,yuzey_olumlu,5
+2,1,"Ne güzel, telefon iki günde bozuldu 🙃",olumsuz,SVC_wordchar,klasik,olumlu,yuzey_olumlu,5
+3,1,"Süper hizmet, müşteri hizmetleri 45 dakikadır beni beklemede tutuyor",olumsuz,SVC_wordchar,klasik,olumlu,yuzey_olumlu,5
+5,1,"Mükemmel, yemek buz gibi soğuk geldi 👌",olumsuz,SVC_wordchar,klasik,olumlu,yuzey_olumlu,4
+6,1,"Tebrikler, faturama yine habersiz ek ücret eklemişsiniz",olumsuz,SVC_wordchar,klasik,olumlu,yuzey_olumlu,5
+7,1,"Çok teşekkürler, şarj aleti ilk gün yandı",olumsuz,SVC_wordchar,klasik,olumlu,yuzey_olumlu,5
+9,1,"Helal olsun, kurye paketi kapının önüne atıp gitmiş 😂",olumsuz,SVC_wordchar,klasik,olumlu,yuzey_olumlu,4
+10,0,"Ne kadar da hızlı, iade param bir günde hesabıma yattı",olumlu,SVC_wordchar,klasik,olumsuz,asiri_olumsuz,3
+13,1,"Bayıldım, kulaklık bir haftada tek taraftan çalışmaya başladı",olumsuz,SVC_wordchar,klasik,olumlu,yuzey_olumlu,5
+14,1,"Muhteşem, uçuşum dördüncü kez ertelendi ✈️",olumsuz,SVC_wordchar,klasik,olumlu,yuzey_olumlu,5
+15,0,"Ne şanslıyım, çekilişten hediye çeki çıktı",olumlu,SVC_wordchar,klasik,olumsuz,asiri_olumsuz,3
+16,1,"Tam da ihtiyacım olan şey, sınav gecesi elektrik kesintisi 👍",olumsuz,SVC_wordchar,klasik,olumlu,yuzey_olumlu,5
+17,1,"Çok profesyonelsiniz, randevuma iki saat geç kaldınız",olumsuz,SVC_wordchar,klasik,olumlu,yuzey_olumlu,4
+18,1,"Ne hoş, internet yine akşam saatlerinde gitti",olumsuz,SVC_wordchar,klasik,olumlu,yuzey_olumlu,4
+19,1,"Efsane kalite, tişört ilk yıkamada iki beden küçüldü",olumsuz,SVC_wordchar,klasik,olumlu,yuzey_olumlu,5
+20,1,"Teşekkürler belediye, yollar yine göl oldu 🌊",olumsuz,SVC_wordchar,klasik,olumlu,yuzey_olumlu,5
+21,1,"Güzel iş çıkarmışsınız, tamirden sonra araba daha çok ses yapıyor",olumsuz,SVC_wordchar,klasik,olumlu,yuzey_olumlu,5
+22,1,"Süper, banka uygulaması tam ödeme yaparken çöktü",olumsuz,SVC_wordchar,klasik,olumlu,yuzey_olumlu,4
+23,1,"Harikasınız, şikayetime üç haftadır cevap yok",olumsuz,SVC_wordchar,klasik,olumlu,yuzey_olumlu,5
+23,0,"Harikasınız, şikayetime aynı gün dönüş yaptınız",olumlu,SVC_wordchar,klasik,olumsuz,asiri_olumsuz,3
+26,1,"Mükemmel bir paketleme, ürün kutuda tuzla buz olmuş",olumsuz,SVC_wordchar,klasik,olumlu,yuzey_olumlu,5
+27,1,"Beklediğimden de iyi, pil bir saatte bitti",olumsuz,SVC_wordchar,klasik,olumlu,yuzey_olumlu,5
+28,1,"Ne kibar personel, soruma cevap bile vermeden telefonu kapattı",olumsuz,SVC_wordchar,klasik,olumlu,yuzey_olumlu,3
+29,1,"İnanılmaz bir indirim, fiyatı önce artırıp sonra yüzde on düşürmüşler",olumsuz,SVC_wordchar,klasik,olumlu,yuzey_olumlu,5
+12,0,"Aferin size, tam istediğim bedeni göndermişsiniz",olumlu,LLM_zero,llm,olumsuz,asiri_olumsuz,3

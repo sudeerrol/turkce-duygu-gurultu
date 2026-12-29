@@ -63,3 +63,14 @@ def test_irony_cli_with_classical_models(tmp_path):
     counts = pd.read_csv(tmp_path / "results" / "ironi" / "ironi_hata_turleri.csv")
     assert set(counts["model"]) == set(summ["model"]) and (counts["aile"] == "klasik").all()
     assert (tmp_path / "results" / "ironi" / "ironi_hatalar.csv").exists()
+
+
+def test_irony_rebuild_merges_extra_predictions(tmp_path):
+    out = tmp_path / "results" / "ironi"; out.mkdir(parents=True)
+    df = pd.read_csv(REPO / "resources" / "ironi_test.csv")
+    df.assign(SVC_word="olumlu").to_csv(out / "tahminler.csv", index=False)
+    df[["id", "cift", "ironik", "label", "text"]].assign(BERTurk=df["label"]).to_csv(tmp_path / "kaggle.csv", index=False)
+    assert main(["ironi", "--root", str(tmp_path), "--kayitli", "--ekle", str(tmp_path / "kaggle.csv")]) == 0
+    s = pd.read_csv(out / "ironi_ozet.csv").set_index("model")
+    assert list(s.index) == ["SVC_word", "BERTurk"]
+    assert s.loc["BERTurk", "macro_f1"] == 1 and s.loc["SVC_word", "dogruluk_ironik"] == 0
