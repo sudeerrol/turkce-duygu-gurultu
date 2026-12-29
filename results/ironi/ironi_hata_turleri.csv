@@ -1,0 +1,8 @@
+model,aile,yuzey_olumlu,notr_kacis,asiri_olumsuz,toplam_hata
+BNB_word,klasik,13,33,0,46
+MNB_word,klasik,18,3,4,25
+SVC_char,klasik,23,0,2,25
+SVC_word,klasik,13,17,2,32
+SVC_wordchar,klasik,21,0,3,24
+LLM_zero,llm,0,0,1,1
+LLM_few,llm,0,0,0,0

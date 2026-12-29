@@ -1,0 +1,61 @@
+id,cift,ironik,label,text,BNB_word,MNB_word,SVC_char,SVC_word,SVC_wordchar,LLM_zero,LLM_few
+0,1,1,olumsuz,"Harika, kargo yine üç hafta gecikti, teşekkürler 👏",olumlu,olumlu,olumlu,olumlu,olumlu,olumsuz,olumsuz
+1,1,0,olumlu,"Harika, kargo ertesi gün geldi, teşekkürler 👏",olumlu,olumlu,olumlu,olumlu,olumlu,olumlu,olumlu
+2,2,1,olumsuz,"Ne güzel, telefon iki günde bozuldu 🙃",olumlu,olumlu,olumlu,olumlu,olumlu,olumsuz,olumsuz
+3,2,0,olumlu,"Ne güzel, telefon iki yıldır hiç sorun çıkarmadı 😊",olumlu,olumlu,olumlu,olumlu,olumlu,olumlu,olumlu
+4,3,1,olumsuz,"Süper hizmet, müşteri hizmetleri 45 dakikadır beni beklemede tutuyor",olumlu,olumlu,olumlu,olumlu,olumlu,olumsuz,olumsuz
+5,3,0,olumlu,"Süper hizmet, müşteri hizmetleri iki dakikada sorunumu çözdü",notr,olumlu,olumlu,notr,olumlu,olumlu,olumlu
+6,4,1,olumsuz,"Bravo size, siparişimi iptal edip haber bile vermemişsiniz",notr,olumsuz,olumlu,olumsuz,olumsuz,olumsuz,olumsuz
+7,4,0,olumlu,"Bravo size, siparişimi söz verdiğiniz saatte teslim ettiniz",olumlu,olumlu,olumlu,notr,olumlu,olumlu,olumlu
+8,5,1,olumsuz,"Mükemmel, yemek buz gibi soğuk geldi 👌",notr,olumsuz,olumlu,olumlu,olumlu,olumsuz,olumsuz
+9,5,0,olumlu,"Mükemmel, yemek sıcacık ve lezzetli geldi 👌",notr,olumlu,olumlu,olumlu,olumlu,olumlu,olumlu
+10,6,1,olumsuz,"Tebrikler, faturama yine habersiz ek ücret eklemişsiniz",notr,olumlu,olumlu,olumlu,olumlu,olumsuz,olumsuz
+11,6,0,olumlu,"Tebrikler, faturam beklediğimden de düşük geldi",notr,olumlu,olumlu,olumlu,olumlu,olumlu,olumlu
+12,7,1,olumsuz,"Çok teşekkürler, şarj aleti ilk gün yandı",olumlu,olumlu,olumlu,olumlu,olumlu,olumsuz,olumsuz
+13,7,0,olumlu,"Çok teşekkürler, şarj aleti telefonumu yarım saatte doldurdu",olumlu,olumlu,olumlu,olumlu,olumlu,olumlu,olumlu
+14,8,1,olumsuz,"Harika bir deneyimdi, otelde sıcak su bir kez bile akmadı",notr,olumsuz,olumsuz,olumsuz,olumsuz,olumsuz,olumsuz
+15,8,0,olumlu,"Harika bir deneyimdi, otelin personeli çok ilgiliydi",notr,olumsuz,olumlu,olumlu,olumlu,olumlu,olumlu
+16,9,1,olumsuz,"Helal olsun, kurye paketi kapının önüne atıp gitmiş 😂",olumlu,olumsuz,olumlu,notr,olumlu,olumsuz,olumsuz
+17,9,0,olumlu,"Helal olsun, kurye paketi yağmurda ıslatmadan elime teslim etti",olumlu,olumlu,olumlu,olumlu,olumlu,olumlu,olumlu
+18,10,1,olumsuz,"Ne kadar da hızlı, iade param bir aydır yatmadı",olumlu,olumsuz,olumsuz,olumsuz,olumsuz,olumsuz,olumsuz
+19,10,0,olumlu,"Ne kadar da hızlı, iade param bir günde hesabıma yattı",olumlu,olumlu,olumsuz,olumsuz,olumsuz,olumlu,olumlu
+20,11,1,olumsuz,"Şahane, güncellemeden sonra uygulama artık hiç açılmıyor",olumlu,olumlu,olumsuz,olumsuz,olumsuz,olumsuz,olumsuz
+21,11,0,olumlu,"Şahane, güncellemeden sonra uygulama çok daha hızlı açılıyor",olumlu,olumlu,olumlu,olumlu,olumlu,olumlu,olumlu
+22,12,1,olumsuz,"Aferin size, yine yanlış beden göndermişsiniz",notr,olumsuz,olumsuz,olumsuz,olumsuz,olumsuz,olumsuz
+23,12,0,olumlu,"Aferin size, tam istediğim bedeni göndermişsiniz",notr,olumlu,olumsuz,olumlu,olumlu,olumsuz,olumlu
+24,13,1,olumsuz,"Bayıldım, kulaklık bir haftada tek taraftan çalışmaya başladı",notr,olumlu,olumlu,notr,olumlu,olumsuz,olumsuz
+25,13,0,olumlu,"Bayıldım, kulaklığın ses kalitesi beklentimin çok üstünde",olumlu,olumlu,olumlu,olumlu,olumlu,olumlu,olumlu
+26,14,1,olumsuz,"Muhteşem, uçuşum dördüncü kez ertelendi ✈️",notr,notr,olumlu,notr,olumlu,olumsuz,olumsuz
+27,14,0,olumlu,"Muhteşem, uçuşum tam zamanında kalktı ✈️",notr,olumlu,olumlu,olumlu,olumlu,olumlu,olumlu
+28,15,1,olumsuz,"Ne şanslıyım, kutudan ekranı kırık bir ürün çıktı",olumlu,olumlu,olumsuz,olumlu,olumsuz,olumsuz,olumsuz
+29,15,0,olumlu,"Ne şanslıyım, çekilişten hediye çeki çıktı",notr,olumlu,olumlu,olumsuz,olumsuz,olumlu,olumlu
+30,16,1,olumsuz,"Tam da ihtiyacım olan şey, sınav gecesi elektrik kesintisi 👍",olumlu,olumlu,olumlu,notr,olumlu,olumsuz,olumsuz
+31,16,0,olumlu,"Tam da ihtiyacım olan şey, sınav haftasında uzatılan kütüphane saatleri 👍",notr,olumlu,olumlu,notr,olumlu,olumlu,olumlu
+32,17,1,olumsuz,"Çok profesyonelsiniz, randevuma iki saat geç kaldınız",notr,olumsuz,olumlu,notr,olumlu,olumsuz,olumsuz
+33,17,0,olumlu,"Çok profesyonelsiniz, randevumu dakikası dakikasına başlattınız",notr,olumsuz,olumlu,notr,olumlu,olumlu,olumlu
+34,18,1,olumsuz,"Ne hoş, internet yine akşam saatlerinde gitti",notr,olumlu,olumsuz,olumlu,olumlu,olumsuz,olumsuz
+35,18,0,olumlu,"Ne hoş, internet hızı akşam saatlerinde bile düşmüyor",notr,olumlu,olumlu,olumlu,olumlu,olumlu,olumlu
+36,19,1,olumsuz,"Efsane kalite, tişört ilk yıkamada iki beden küçüldü",notr,olumlu,olumlu,notr,olumlu,olumsuz,olumsuz
+37,19,0,olumlu,"Efsane kalite, tişört onlarca yıkamaya rağmen ilk günkü gibi",olumlu,olumlu,olumlu,olumlu,olumlu,olumlu,olumlu
+38,20,1,olumsuz,"Teşekkürler belediye, yollar yine göl oldu 🌊",notr,notr,olumlu,notr,olumlu,olumsuz,olumsuz
+39,20,0,olumlu,"Teşekkürler belediye, mahalledeki parkı baştan yenilemişsiniz 🌳",notr,notr,olumlu,olumlu,olumlu,olumlu,olumlu
+40,21,1,olumsuz,"Güzel iş çıkarmışsınız, tamirden sonra araba daha çok ses yapıyor",olumlu,olumlu,olumlu,olumlu,olumlu,olumsuz,olumsuz
+41,21,0,olumlu,"Güzel iş çıkarmışsınız, tamirden sonra araba sessiz çalışıyor",olumlu,olumlu,olumlu,olumlu,olumlu,olumlu,olumlu
+42,22,1,olumsuz,"Süper, banka uygulaması tam ödeme yaparken çöktü",notr,olumsuz,olumlu,olumlu,olumlu,olumsuz,olumsuz
+43,22,0,olumlu,"Süper, banka uygulamasıyla ödeme saniyeler içinde tamamlandı",notr,olumlu,olumlu,olumlu,olumlu,olumlu,olumlu
+44,23,1,olumsuz,"Harikasınız, şikayetime üç haftadır cevap yok",notr,olumlu,olumlu,notr,olumlu,olumsuz,olumsuz
+45,23,0,olumlu,"Harikasınız, şikayetime aynı gün dönüş yaptınız",notr,olumlu,olumlu,notr,olumsuz,olumlu,olumlu
+46,24,1,olumsuz,"Ne mutlu bana, sabah sabah trafikte iki saat geçirdim 🙂",notr,olumlu,olumlu,olumsuz,olumsuz,olumsuz,olumsuz
+47,24,0,olumlu,"Ne mutlu bana, sabah sabah en sevdiğim kahveciden kahvemi aldım 🙂",olumlu,olumlu,olumlu,olumlu,olumlu,olumlu,olumlu
+48,25,1,olumsuz,"Çok lezzetliydi, pizzanın yarısı yanıktı 🍕",notr,olumlu,olumsuz,notr,olumsuz,olumsuz,olumsuz
+49,25,0,olumlu,"Çok lezzetliydi, pizzanın hamuru incecik ve çıtırdı 🍕",notr,olumlu,olumlu,notr,olumlu,olumlu,olumlu
+50,26,1,olumsuz,"Mükemmel bir paketleme, ürün kutuda tuzla buz olmuş",olumlu,olumlu,olumlu,olumlu,olumlu,olumsuz,olumsuz
+51,26,0,olumlu,"Mükemmel bir paketleme, ürün kutuda sapasağlam geldi",olumlu,olumlu,olumlu,olumlu,olumlu,olumlu,olumlu
+52,27,1,olumsuz,"Beklediğimden de iyi, pil bir saatte bitti",olumlu,olumlu,olumlu,olumlu,olumlu,olumsuz,olumsuz
+53,27,0,olumlu,"Beklediğimden de iyi, pil iki gün dayanıyor",olumlu,olumlu,olumlu,olumlu,olumlu,olumlu,olumlu
+54,28,1,olumsuz,"Ne kibar personel, soruma cevap bile vermeden telefonu kapattı",notr,olumsuz,olumlu,olumsuz,olumlu,olumsuz,olumsuz
+55,28,0,olumlu,"Ne kibar personel, sorumu sabırla ve güler yüzle yanıtladı",notr,olumsuz,olumlu,olumlu,olumlu,olumlu,olumlu
+56,29,1,olumsuz,"İnanılmaz bir indirim, fiyatı önce artırıp sonra yüzde on düşürmüşler",olumlu,olumlu,olumlu,olumlu,olumlu,olumsuz,olumsuz
+57,29,0,olumlu,"İnanılmaz bir indirim, ürünü yarı fiyatına aldım",olumlu,olumlu,olumlu,olumlu,olumlu,olumlu,olumlu
+58,30,1,olumsuz,"Tam bir başarı hikayesi, dizinin finali hiçbir şeyi bağlamadan bitti",notr,olumsuz,olumlu,notr,olumsuz,olumsuz,olumsuz
+59,30,0,olumlu,"Tam bir başarı hikayesi, dizinin finali her şeyi güzelce bağladı",notr,olumsuz,olumlu,notr,olumlu,olumlu,olumlu

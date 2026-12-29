@@ -1,51 +1,51 @@
 id,label,text,BERTurk,SVC_wordchar
-757,olumlu,,olumsuz,olumsuz
-1283,olumsuz,,olumlu,olumlu
-4967,olumsuz,,olumlu,olumlu
-3475,olumlu,,olumsuz,olumsuz
-4650,olumsuz,,olumlu,olumlu
-622,olumsuz,,olumlu,olumlu
-828,olumsuz,,olumlu,olumlu
-2138,olumsuz,,olumlu,olumlu
-3745,olumsuz,,olumlu,olumlu
-3127,olumsuz,,olumlu,olumlu
-3120,olumsuz,,olumlu,olumlu
-5145,olumlu,,olumsuz,olumsuz
-2149,olumlu,,olumsuz,olumsuz
-5655,olumsuz,,olumlu,olumlu
-1353,olumsuz,,olumlu,olumlu
-696,olumlu,,olumsuz,olumsuz
-1553,olumlu,,olumsuz,olumsuz
-1097,olumsuz,,olumlu,olumlu
-2522,olumsuz,,olumlu,olumlu
-1620,olumlu,,olumsuz,olumsuz
-5292,olumlu,,olumsuz,olumsuz
-4032,olumlu,,olumsuz,olumsuz
-4540,olumsuz,,olumlu,olumlu
-978,olumlu,,olumsuz,olumsuz
-401,olumsuz,,olumlu,olumlu
-4076,olumsuz,,olumlu,olumlu
-1896,olumsuz,,olumlu,olumlu
-740,olumsuz,,olumlu,olumlu
-4741,olumsuz,,olumlu,olumlu
-3556,olumlu,,olumsuz,olumsuz
-2332,olumsuz,,olumlu,olumlu
-1615,olumsuz,,olumlu,olumlu
-3812,olumsuz,,olumlu,olumlu
-4566,olumlu,,olumsuz,olumsuz
-2074,olumlu,,olumsuz,olumsuz
-915,olumlu,,olumsuz,olumsuz
-5724,olumsuz,,olumlu,olumlu
-2073,olumlu,,olumsuz,olumsuz
-2122,olumsuz,,olumlu,olumlu
-1008,olumlu,,olumsuz,olumsuz
-512,olumlu,,olumsuz,olumsuz
-1262,olumsuz,,olumlu,olumlu
-4130,olumsuz,,olumlu,olumlu
-2797,olumlu,,olumsuz,olumsuz
-4187,olumlu,,olumsuz,olumsuz
-3343,olumsuz,,olumlu,olumlu
-3461,olumsuz,,olumlu,olumlu
-1170,olumsuz,,olumlu,olumlu
-3873,olumsuz,,olumlu,olumlu
-2997,olumlu,,olumsuz,olumsuz
+757,olumlu,banka kampanyası olduğu müddetçe çok iyi onun dışında yararlı değil %13 fark var bu piyasa koşullarında kapanabilecek bir fark değil,olumsuz,olumsuz
+1283,olumsuz,"kahveyi bardağa koyup karıştırmaya üşenenler alsın derim. hazır kahveyle  espresso, cappuccino, americano yapamazsınız. makinenin de tek yaptığı sütü köpürtmek zaten.",olumlu,olumlu
+4967,olumsuz,hızlı teslimat için teşekkürler hepsiburadaya.,olumlu,olumlu
+3475,olumlu,"cihaz çok çok küçük, ama emiş gücü fena değil, toz torbası çabuk doluyor ve çekim gücü azalıyor. sık sık temizlenmesi gerekiyor.",olumsuz,olumsuz
+4650,olumsuz,"i̇yi ve güzel fakat daha yumusak olsa rahat olurdu sanırım, sevmedi kedim..",olumlu,olumlu
+622,olumsuz,...şşşşş........................ şimdi sessizlik zamanı.......... 10/10,olumlu,olumlu
+828,olumsuz,i̇şi süt köpürtmek. bunu da iyi şekilde yapıyor.  sesli çalışıyor. küçük bir şey yer kaplamıyor. tercihe bağlı fakat evde olmazsa olmaz değil...temizliği oldukça kolay fakat cam hazneyi dikkatli kullanmak lazım oldukça nazik...,olumlu,olumlu
+2138,olumsuz,Önümüzdeki hafta schaferin hem otomatik hem közde pişirme özellikli olanı 101e geliyor o modelden alıp kullanan varsa tecrübelerini yazabilir mi road etsem,olumlu,olumlu
+3745,olumsuz,yorum yapıp beni fikir sahibi yapan arkadaşlara çok tşk ediyorum azkalsın bende bu yaz oraya gitmek için rezerv yapcaktım çok sağol son dakika da beni hayatımın hatasını yapmaktan kuttardınız tekrar tekrar tşk ediyorum,olumlu,olumlu
+3127,olumsuz,"ürünle ilgili leke çıkarıcı gibi aşırı beklentiniz olmasın,iç kısımda toz alırken,maksat temizlik ürünüyle iş yapıyorum gözüksün, gibi bir tabiri tamamlamak için kullanılabilecek bir ürün. teşekkürler h.b.",olumlu,olumlu
+3120,olumsuz,shoun od the dead kadar eğlenceli olmasada yüzünüzde tebessüm bırakan bir film. oyunculuk iyiydi.,olumlu,olumlu
+5145,olumlu,the dark night a kötü diyen filmi bence anlamamıştr bir daha izlesin...Tim Burton dan bu yana bu kadar güzel batman filmi çekilmemişti her iki film içinde bravo cristopher nolan...Ayrıca beyazperde deki puanı eleştiren arkadaşları tavan puana laf atan kişizadeleri imdb ye bakmaya davet ediyorum...,olumsuz,olumsuz
+2149,olumlu,11 şubatta aldım beş gün oldu hala tedarikçi firmadan bekleniyor :/ sevgililer günü kombinemin içindeydi çok üzdü bu sefer beni hepsiburada.,olumsuz,olumsuz
+5655,olumsuz,mevcut mop bundan kat ve kat kaliteli. malzeme kalitesi hemen kırılıcak hissi veriyor. i̇ş görür mü görür ama ne kadar görür bunu zaman gösterir. alırken bunu dikkate alın.,olumlu,olumlu
+1353,olumsuz,bunu alacaktım 140 santim aralıklı 65 ekran tvyi yerden 20-30 santim yükseltmek için ama aslında gerek yok ayakların altına kitap vs bile konabilir lüzumsuz yere yer de kaplamaz montaj ve kargo derdi de yok üstelik beleş :),olumlu,olumlu
+696,olumlu,bu benim favori filmim izlemekten asla bıkmam. Kurgu nedir bu filmi izleyince anlarsınız. 4 sene önce izledim bu filmin verdiği tadı hiç bir filmden alamadım. En çok yaklaşan dejavu dur. İzlemediyseniz yazık derim....,olumsuz,olumsuz
+1553,olumlu,salak yerine koymayın insanı,olumsuz,olumsuz
+1097,olumsuz,bu fiyata hatta kargo bedava iken alınabilecek bir ürün. bacağa oturyor. çift yapışkanlı olması iyi bir artı. boyu uzun olanların large beden lması uygundur...,olumlu,olumlu
+2522,olumsuz,ürün güzel ve kullanışlı,olumlu,olumlu
+1620,olumlu,öncesinde şansları yaver gitmemiş,olumsuz,olumsuz
+5292,olumlu,-belli bir süre sonra yavaşlıyor denmiş. o da yalan. onu diyenler telefonun anasını ağlatıyor. bir sürü uygulama yükleyip ram ini dolduruyor. telefon ne yapsın.,olumsuz,olumsuz
+4032,olumlu,adalet duygunuzmantığınız insanlara olan yakınlığınıza göre değişiyorsa üzgünüm ama siz adil değilsiniz,olumsuz,olumsuz
+4540,olumsuz,levent ülgen ve ceren soylu bu filmde göz doldurdu gerçekten. özellikle levent ülgenin efemine performansı kesinlikle muhteşem. Aynı şekilde ceren soylunun maskülen performansı. çok büyük beklentiler içinde gitmemiştim filme ama iyi vakit geçirebileceğiniz eğlenceli bir film olmuş. özellikle final sahneside oldukça düşündürücü.,olumlu,olumlu
+978,olumlu,Bizi perişan etmekle kalmadınız kendinizi de rezil ettiniz. Bir çınar olan şu okulun itibarı ne halde bir bakın!,olumsuz,olumsuz
+401,olumsuz,"filmin bence tek eksikliği kısa sürmesiydi,Musa bey müthiş oynamış yine.8/10",olumlu,olumlu
+4076,olumsuz,altına yatırım yapmak ve uzun vadede kazanmak için iyi fırsatlardan biri altındır..ya puanınız varsa yada kartınızıa taksitle alabilirsiniz ve kazanabilirsiniz.,olumlu,olumlu
+1896,olumsuz,1.5 senedir kullanıyorum eğer almak istiyosaniz 8 gb dahili depolama olduğunu unutmayın. zaten yarısından fazlası sistemin anlamsız bir kısmı da kendi kendine gözüküyor.,olumlu,olumlu
+740,olumsuz,ürün çok kali̇tesi̇z aldiğima pi̇şman oldum,olumlu,olumlu
+4741,olumsuz,2. sertlik olarak bridgestone turanza yaz lastikleri ile hemende aynı.,olumlu,olumlu
+3556,olumlu,paranıza kıyın ve bir boy büyüğünü alın.,olumsuz,olumsuz
+2332,olumsuz,"arkadaşlar bor madeni̇ bi̇zi̇m ülkemi̇zi̇n en önemli̇ madenleri̇nden bi̇ri̇, doğru kullanildiğinda gerçekten mükemmel bi̇r ürün, yalniz pi̇yasada satilan ürünlerden hangi̇si̇ güveni̇li̇r hangi̇si̇ deği̇l bi̇lemi̇yoruz.sağolsun beni̇m ustam bu konuda bana küçük bi̇r ti̇yo verdi̇.bunu si̇zlerle paylaşmak i̇steri̇m.bor katkisinin testi̇ni̇ yapmak çok kolaymiş almiş olduğunuz herhangi̇ bi̇r ürünü çay kaşiğina döküyorsunuz ve çakmakla alttan yakiyorsunuz kaşik alev alacak, i̇yi̇ce yandiktan sonra bi̇raz bekleyi̇n soğusun ve kalan tortuya bakin, kaşiktaki̇ tortu motor i̇çi̇nde kalan tortudur.aracimizin motoruda çok yüksek isiya maruz kaldiğindan kalan tortu çok önemli̇di̇r.bu tortu  zaman i̇çi̇nde i̇nce yağ kanallarini tikar ve motorun ki̇tlenmesi̇ne sebeb olur  ve araçta çok fazla masrafa neden olur.alacağiniz ürünlerde mutlaka bu basi̇t testi̇ yapin bazi fi̇rmalar motor yağ kaçaklarini kapamasi i̇çi̇n si̇li̇kon ve latex tarzi ürünler kullaniyormuş buda sağlam motorda i̇nce yağ kanallarinin tikanmasina sebeb oluyormuş.",olumlu,olumlu
+1615,olumsuz,süper hızlı gönderi diyip de istanbul'un merkezinden ankara merkezine 3 günde gelmeyen kargo hizmetinizle trajikomik anlar yaşattınız sağolun,olumlu,olumlu
+3812,olumsuz,"bu nası filmdir böyle yaw... ilk yarım saat olaylar o kadar karışıyor ki ,diyorsunuz bu film nasıl toparlanacak.. tam toparlandı diyorsunuz yine dağılıyor ama son sekansta açıkta kalan tek sahne yok. her şey yerli yerine oturuyor.. bunu başarmak büyük mesele... şok bi film.. Naomi Watts muhteşem bi oyuncu...",olumlu,olumlu
+4566,olumlu,ahım şahımlı övülecek bi tarafı yok :d bildiğiniz standart flash belleklerden sırf tasarımı ve görüntüsü için aldım,olumsuz,olumsuz
+2074,olumlu,apple kullanıyorsanız hemen alın.,olumsuz,olumsuz
+915,olumlu,keşke 3d si de olsaydı.,olumsuz,olumsuz
+5724,olumsuz,"özel efektler oldukça iyi, robotlarin gerçekçiligi sasirtici özellikle 10-16 yas grubu için ideal",olumlu,olumlu
+2073,olumlu,Hava çok berbat ya yok böyle sıcak tatile gidip geleyim hemen kış gelsin,olumsuz,olumsuz
+2122,olumsuz,valla ürün yeni elime geçti biraz koku var birazda ince ama olsun fiyatına göre ekonomik bi ürün ben eski paspaslarımla beraber kullanıyom uzuın ömürlü olsun diye,olumlu,olumlu
+1008,olumlu,tek kötü noktası ayaklarınızı koyduğunuz yerdeki nokta şeklindeki şişkinlikler.ayaklarınızı acıtabilir.terlikle denemedim fakat ters çevirdiğimde daha tahat ettim.,olumsuz,olumsuz
+512,olumlu,ürünün son kullanım tarihi nedir ? 10 kg olduğundan tüketimi hızlı olmayacaktır.,olumsuz,olumsuz
+1262,olumsuz,ürünü yeni aldım ilk akşam çeşitli türde köpekler üzerinde denedim kuyruğunu kısan kaçtı. tavsiye ederim ama biraz ebatça büyük geldi,olumlu,olumlu
+4130,olumsuz,Arkadaslar oscara uzanmanin kisa yolunu buldum. önce son oscarlari hatirlayin. (gladyator haric) manolya: ilk sahnede babasi kizini rahatlatiyor. american güzeli: adam kendi kendini rahatlatiyor. monsters ball filmindeki ilk sahne aynen manolyadaki stil bir rahatlatma (ama kizini degil parali kadini) ileriki sahnelerde rahatlatma sahnesi ise zaten oscarin gözünden vuruldugu an oluyor. o kadar gercekci ki kadin oscari hakediyor. biz de bu ödüle aday olmak icin berlin in berlini ayni oyuncularla tekrar cekersek kesin aliriz. cünkü sira bir bayanin kendini rahgatlatma ssahnesinde. sonra oscar elimizde. emin olun,olumlu,olumlu
+2797,olumlu,"ürün her yönü ile harika (ekran, hız vb.). ancak elinden telefonu düşürmeyen, sürekli oyun oynayan kişilere hitab etmiyor. oyun oynuyorsanız tam dolu şarj 3 saat civarı dayanıyor. bu süre normal olarak görüyorsanız hiç düşünmeyin alın derim.",olumsuz,olumsuz
+4187,olumlu,"i̇çindeki tüm belgelerde a sınıfı olduğu yazıyor. aaa bilgisi sadece bu sayfada var. sesi, sessiz süpürgeler gibi değil. daha fazla. ancak kimi süpürgeler gibi ortalığı ayağa kaldırmıyor.",olumsuz,olumsuz
+3343,olumsuz,Başarılı bir aksiyon filmi.,olumlu,olumlu
+3461,olumsuz,gayet iyi bu kalitede yerli ürüne ihtiyaç var. türk malı olsa keşke alsak.,olumlu,olumlu
+1170,olumsuz,ürün gerçekten parlatıyor. ancak meguiarsın ürünlerini kullandıktan sonra sonax ya da turtle waxın cilalarını bir daha kullanmadım. arada büyük kalite ve parlaklık farkı var. cila almayı düşünüyorsanız meguiars alın farkı göreceksiniz.,olumlu,olumlu
+3873,olumsuz,mesaj ve internet için hat kullanılabilir. ancak arama özelliği yok. anca internet üzerinden arayabilirsiniz. ve sim kart mikrokart özelliğinde. gayet kullanışlı ve güzel. şarjı iyi gidiyor.,olumlu,olumlu
+2997,olumlu,"&quot;Rocky Balboa eleştirmenlerden tam not almış&quot; cümlelerini okuyunca beklentilerin altında kalacağını tahmin etmiştim filmin . Tabii beklentiler derken ,80lerde çocuk olan ve Rocky 'ye hep o çocuk gözüyle bakmak isteyen ve serinin yeni bir gaz film olarak sürmesini talep eden bir kişisel nostalji beklentileriydi bunlar.( Zira Rocky 4 'ün gerzek anti- komunizm propogandası yapıyor olması , Rocky 5 'in aslında elle tutulur anlatacak bir öyküsünün bulunmaması benim için hiçte önemli değildi. Efsane müzikleri eşliğindeki antreman sahneleri ve Rocky 5 'in sokak dövüşü sahnesi kendi kişisel sinema tarihimin en tepelerinde yerini almıştı. Filme gece 12.00 matinesinde gitmemizin de etkisiyle filmde ilk yarıda 2 arkadaşım harbi harbi uyudu. Filmin temposu yavaştı beklediğimiz klişe antreman ve boks sahneleri yoktu ama bir kahramanın kariyerinin sonları , hayattan aldığı dersler gayet naif ve hüzünlü bir dille beyazperdeye aktarılmıştı.Antreman ve dövüş sahneleri daha gerçekçi , daha insancıl daha duygusaldı sanki.Karşımızdaki serinin son filmi diğerleri gibi gazla çalışmıyordu en basit ifadeyle.Fakat Rocky'i fondan gelen eski &quot;Gonna Fly Now&quot; tınıları eşliğinde Gri eşofmanlarıyla ve converseleriyle yine koşarken görmek tüyleri diken diken etmeye yetiyordu hemen . Önceden belirtilmiş ama ne yalan söyleyeyim Rocky'nin vedası sırasında benim de aklıma direk Zidane geldi.En son Şifo'nun jübilesinde buna benzer duygular yaşamıştım.Bir çocukluk hatırasını güzel kokular sürüp paketleyip değerli bir sandığa kaldırmak için kesinlikle izlemelisiniz...",olumsuz,olumsuz

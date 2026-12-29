@@ -104,6 +104,7 @@ Karşılaştırma ve ironi adımları, önceki adımların kaydettiği tahminler
 python main.py compare
 python main.py ironi                  # klasik modeller + (varsa) BERTurk
 python main.py ironi --llm            # Claude da dahil (120 API isteği)
+python main.py ironi --kayitli        # model çalıştırmadan, kayıtlı tahminlerden tabloları yeniden üret
 ```
 
 - **compare:** LLM test kümesinin alt örnekleminde değerlendirildiği için iki tablo üretilir: tam test kümesi (klasik + BERTurk) ve LLM'in değerlendirildiği id'ler (bütün modeller). Bütün model çiftleri için kesin McNemar testi ve Holm düzeltmesi; her ailenin en iyi modelleri arasında Macro-F1 farkı için eşleştirilmiş bootstrap %95 güven aralığı. Ayrıca (`results/karsilastirma/`):

@@ -1,75 +1,75 @@
 model,gercek,tahmin,id,text,BERTurk,SVC_wordchar
-BERTurk,notr,olumlu,5720,,olumlu,notr
-BERTurk,notr,olumlu,990,,olumlu,notr
-BERTurk,notr,olumsuz,926,,olumsuz,notr
-BERTurk,notr,olumsuz,4503,,olumsuz,olumsuz
-BERTurk,notr,olumsuz,5876,,olumsuz,notr
-BERTurk,olumlu,notr,1032,,notr,notr
-BERTurk,olumlu,notr,1334,,notr,olumlu
-BERTurk,olumlu,notr,1601,,notr,notr
-BERTurk,olumlu,olumsuz,2870,,olumsuz,olumsuz
-BERTurk,olumlu,olumsuz,826,,olumsuz,olumsuz
-BERTurk,olumlu,olumsuz,4785,,olumsuz,olumlu
-BERTurk,olumlu,olumsuz,3145,,olumsuz,olumlu
-BERTurk,olumlu,olumsuz,3039,,olumsuz,olumlu
-BERTurk,olumlu,olumsuz,1177,,olumsuz,olumlu
-BERTurk,olumlu,olumsuz,2577,,olumsuz,olumlu
-BERTurk,olumlu,olumsuz,5574,,olumsuz,olumsuz
-BERTurk,olumlu,olumsuz,2708,,olumsuz,olumlu
-BERTurk,olumlu,olumsuz,3235,,olumsuz,olumsuz
-BERTurk,olumsuz,notr,1119,,notr,olumsuz
-BERTurk,olumsuz,notr,4222,,notr,olumsuz
-BERTurk,olumsuz,notr,5294,,notr,olumsuz
-BERTurk,olumsuz,olumlu,4920,,olumlu,olumsuz
-BERTurk,olumsuz,olumlu,4219,,olumlu,olumlu
-BERTurk,olumsuz,olumlu,4744,,olumlu,olumlu
-BERTurk,olumsuz,olumlu,2141,,olumlu,olumsuz
-BERTurk,olumsuz,olumlu,3685,,olumlu,olumsuz
-BERTurk,olumsuz,olumlu,1170,,olumlu,olumlu
-BERTurk,olumsuz,olumlu,5747,,olumlu,olumlu
-BERTurk,olumsuz,olumlu,2019,,olumlu,olumsuz
-BERTurk,olumsuz,olumlu,3801,,olumlu,olumsuz
-BERTurk,olumsuz,olumlu,5142,,olumlu,olumsuz
-SVC_wordchar,notr,olumlu,4623,,notr,olumlu
-SVC_wordchar,notr,olumsuz,4455,,notr,olumsuz
-SVC_wordchar,notr,olumsuz,5317,,notr,olumsuz
-SVC_wordchar,notr,olumsuz,4503,,olumsuz,olumsuz
-SVC_wordchar,notr,olumsuz,511,,notr,olumsuz
-SVC_wordchar,notr,olumsuz,5010,,notr,olumsuz
-SVC_wordchar,olumlu,notr,382,,olumlu,notr
-SVC_wordchar,olumlu,notr,1032,,notr,notr
-SVC_wordchar,olumlu,notr,1629,,olumlu,notr
-SVC_wordchar,olumlu,notr,4456,,olumlu,notr
-SVC_wordchar,olumlu,notr,4289,,olumlu,notr
-SVC_wordchar,olumlu,notr,4022,,olumlu,notr
-SVC_wordchar,olumlu,notr,3586,,olumlu,notr
-SVC_wordchar,olumlu,notr,3673,,olumlu,notr
-SVC_wordchar,olumlu,notr,1234,,olumsuz,notr
-SVC_wordchar,olumlu,notr,5924,,olumlu,notr
-SVC_wordchar,olumlu,olumsuz,2904,,olumsuz,olumsuz
-SVC_wordchar,olumlu,olumsuz,512,,olumsuz,olumsuz
-SVC_wordchar,olumlu,olumsuz,978,,olumsuz,olumsuz
-SVC_wordchar,olumlu,olumsuz,4838,,olumlu,olumsuz
-SVC_wordchar,olumlu,olumsuz,4171,,olumsuz,olumsuz
-SVC_wordchar,olumlu,olumsuz,3475,,olumsuz,olumsuz
-SVC_wordchar,olumlu,olumsuz,2073,,olumsuz,olumsuz
-SVC_wordchar,olumlu,olumsuz,5185,,olumsuz,olumsuz
-SVC_wordchar,olumlu,olumsuz,5361,,olumlu,olumsuz
-SVC_wordchar,olumlu,olumsuz,1417,,olumsuz,olumsuz
-SVC_wordchar,olumsuz,notr,289,,olumsuz,notr
-SVC_wordchar,olumsuz,notr,627,,olumsuz,notr
-SVC_wordchar,olumsuz,notr,4497,,olumsuz,notr
-SVC_wordchar,olumsuz,notr,1315,,olumsuz,notr
-SVC_wordchar,olumsuz,notr,1474,,olumsuz,notr
-SVC_wordchar,olumsuz,notr,1463,,olumsuz,notr
-SVC_wordchar,olumsuz,notr,5318,,olumsuz,notr
-SVC_wordchar,olumsuz,olumlu,401,,olumlu,olumlu
-SVC_wordchar,olumsuz,olumlu,5567,,olumsuz,olumlu
-SVC_wordchar,olumsuz,olumlu,2122,,olumlu,olumlu
-SVC_wordchar,olumsuz,olumlu,5430,,olumlu,olumlu
-SVC_wordchar,olumsuz,olumlu,3361,,olumlu,olumlu
-SVC_wordchar,olumsuz,olumlu,3120,,olumlu,olumlu
-SVC_wordchar,olumsuz,olumlu,615,,olumlu,olumlu
-SVC_wordchar,olumsuz,olumlu,2447,,olumsuz,olumlu
-SVC_wordchar,olumsuz,olumlu,2314,,olumlu,olumlu
-SVC_wordchar,olumsuz,olumlu,4103,,olumsuz,olumlu
+BERTurk,notr,olumlu,5720,İstasyon bizim elimizde .,olumlu,notr
+BERTurk,notr,olumlu,990,Bir müzik video ilk tek Disney Channel prömiyeri ve Haydi Atla!,olumlu,notr
+BERTurk,notr,olumsuz,926,Aynan kendava sas ayla sürler olduğu teldi Teklim allebi ödedi,olumsuz,notr
+BERTurk,notr,olumsuz,4503,Mauris sit amet eros.,olumsuz,olumsuz
+BERTurk,notr,olumsuz,5876,Pembe dizi,olumsuz,notr
+BERTurk,olumlu,notr,1032,O üzgün değil .,notr,notr
+BERTurk,olumlu,notr,1334,Türkiye'nin Gündemi,notr,olumlu
+BERTurk,olumlu,notr,1601,Özetle dahil olunan grup,notr,notr
+BERTurk,olumlu,olumsuz,2870,Hayatta ödenmesi en zor bedelin faizi sahipleri çocukları küçükken iyi eğitmeden kötü yanlarını törpülemeden hayata hazırlamadan şımartan Anne ve Babalardır Ölene kadar başına bela olur ve sen geriye dönüp baktığında onca yıl ödemediğine pişman olursun,olumsuz,olumsuz
+BERTurk,olumlu,olumsuz,826,"fena değil, çok bişey beklemeyin kutuda kulaklık çıkmıyor. hafıza ve rem yeterli bu fiyata da ancak bu alınabilir. orta sınıf bir kullanıcıysanız tavsiye ederim",olumsuz,olumsuz
+BERTurk,olumlu,olumsuz,4785,bizim zamanımızda böyle düşünenlerin sayısı azdı hatayı da burada yaptık,olumsuz,olumlu
+BERTurk,olumlu,olumsuz,3145,"Bir film bu kadar mı güzel olur. İzlerken, yavaş yavaş eriyorsunuz, tükeniyorsunuz. Sonra bir anda yeniden doğuyorsunuz. Keşke şimdi bu filmi hiç izlememiş olsam, sonra izlesem. Sonra yeniden unutsam, tekrar izlesem. Burdan film arşivi yapanlara sesleniyorum. Bu filmi arşivinize almıyorsanız diğerlerini yakın gitsin. Filmi izleyecek erkeklere tavsiyem, önce tek başınıza izleyin. Sonra ailenizle birlikte izleyin. Olur da ilk defa ailenizle izleyecek olursanız, eşinizin sizi ağlarken görmememesi ve karizmayı çizdirmemeniz için gece izleyin ve ışıklar mutlaka kapalı olsun. Çevrenizde işsiz arkadaşlarınız varsa zorla izletin. Keşke Milli Eğitim Bakanlığı 100 temel film gibi bişey yapsa ve bu filmi de o listeye alsa çocuklarımıza okullarda izletseler. Emin olun eğitim kalitesini artıracaktır. Gazeteler tabak, çanak promosyonu yapacağına bu filmi hediye etseler. Filmin senaryosu harika ve gerçek bir olaydan alınmış. Yeni favori yıldızım Will Smith. Harika bi oyunculuk çıkarmış. Oğlu da onun kadar muhteşem oynamış. Baba oğul dramı veren bi filmde gerçek baba oğulu oynatmak akıllıca bir iş. En beğendiğim sahneleri ise, mağara, düşen oyuncağın arkasından çocuğun bakışı, kan verme sahnesi ve işe alındığını öğrendiğinde adamın yüzündeki duygu. Bu kadar yazıyı yazmamın sebebi işgüzarın biri gelir de hiç güzel film değildi derse ondan etkilenmemeniz içindir. Son olarak filmi izleyeli bir hafta oldu ama kalıcı hoş kokulu bir parfüm gibi etkisi üzerimden çıkmadı.",olumsuz,olumlu
+BERTurk,olumlu,olumsuz,3039,eksi yönü; içerisinden uç kısmına takılabilecek farklı tarzlarda bir kaç aparat olabilirdi ancak bir adet küçük aparat çıkıyor... bi de şarj aleti çok kullanışlı durmuyor... ama fiyat performans olarak çok başarılı diyebilirim.,olumsuz,olumlu
+BERTurk,olumlu,olumsuz,1177,bu fiyata bu kadar olur,olumsuz,olumlu
+BERTurk,olumlu,olumsuz,2577,"uygulama sonrasi farkini gösteri̇yor , uzun süre etki̇si̇ni̇ gösterebi̇lcek mi̇ görecegi̇z ? 5-6 aydan uzun  süre etki̇li̇si̇ kalirsa başka ürün bakmaya gerek yok",olumsuz,olumlu
+BERTurk,olumlu,olumsuz,5574,"ancak vakumlardan öyle fazla bir performans bekleyerek almayın. ya da ufak havlular dışında fazla zorlamayın, düşebiliyor. gerçi içinden vidaları da çıkıyor sabitleyebilirsiniz.",olumsuz,olumsuz
+BERTurk,olumlu,olumsuz,2708,bu alet lazım,olumsuz,olumlu
+BERTurk,olumlu,olumsuz,3235,"iphone kaliteli bir telefon, çok konuşmaya gerek yok ama ben video özelliğini çok beğenmedim. aşırı hışırtı alıyor. kapalı ortamda yapılan çekimlerde bile öyle. hele bir hoparlöre taktığınızda sanki yakınlarda bir şelale varmış hissi veriyor.",olumsuz,olumsuz
+BERTurk,olumsuz,notr,1119,"Tam baskı yapamıyor, meyveleri yarım sıkıyor. Alt haznenin yanlarından meyve suyu kaçıyor.",notr,olumsuz
+BERTurk,olumsuz,notr,4222,1. kalite plastik aksam ve profilden üretilmiştir.,notr,olumsuz
+BERTurk,olumsuz,notr,5294,Aynı şekilde dediği sorunlar.,notr,olumsuz
+BERTurk,olumsuz,olumlu,4920,ben bunuhala yaşıyorum alın sizde yaşayın görün ^^,olumlu,olumsuz
+BERTurk,olumsuz,olumlu,4219,merhaba arkadaşlar.ben ürünü bir tanıdığıma hediye olarak aldım.nasıl kokusu bilmiyorum ve bu yönde yorum yazmam yalnış olacağı için tek bir kısmında değineceğim.umarım sahte değildir.,olumlu,olumlu
+BERTurk,olumsuz,olumlu,4744,"ürün kalitesi iyi, bende hepsi buradadan yorumları okuyarak aldım. 3000 parça puzzlemı yapıyorum ancak şunu söyleyebilirm ki halı üzerindeki ölçeklendirme doğru değil. educa puzzlemın eni boyu uymadı halıdaki çizilmiş ölçeğe...onun dışında bi sorunu yok. parçaları koruyor, kullanışlı, kolaylık sağlıyor.",olumlu,olumlu
+BERTurk,olumsuz,olumlu,2141,"ürün çok şık ancak 3.0 olmadığı için hızı çok yavaş, ayrıca 14.5 gb kullanım alanı var.",olumlu,olumsuz
+BERTurk,olumsuz,olumlu,3685,sarj cihazi yerine diger bazi ithalatcilarin getirdigi turkiye uyumlu sarj cihazi olsa daha iyi olurdu.,olumlu,olumsuz
+BERTurk,olumsuz,olumlu,1170,ürün gerçekten parlatıyor. ancak meguiarsın ürünlerini kullandıktan sonra sonax ya da turtle waxın cilalarını bir daha kullanmadım. arada büyük kalite ve parlaklık farkı var. cila almayı düşünüyorsanız meguiars alın farkı göreceksiniz.,olumlu,olumlu
+BERTurk,olumsuz,olumlu,5747,ürünü araç ıslakken kaportaya sıkıp kurulayın. daha sonra kuru ve temiz bir bezle puslu görünüm almış kaportayı silin. ürünü daha almadıysanız bence piyasadaki meguiars quick detailer veya quick wax ı tercih etmelisiniz.,olumlu,olumlu
+BERTurk,olumsuz,olumlu,2019,Açık giyinen kadın “tecavüzü hak eder,olumlu,olumsuz
+BERTurk,olumsuz,olumlu,3801,şimdi işin acıkcası ben birinide sevmedim ama bu film bire göre daha ii gibiydi espriler faln bence en büyük problem adam gibi bi senaryosu vede sonusu olmaması ama para için küfür ederek yapılan sinema yönünüden bakarsak başarılı bir film,olumlu,olumsuz
+BERTurk,olumsuz,olumlu,5142,aldigim urunden daha once teklisini almistim ancak bu gelen urunun makine olan kismi yani sap bolumu plastik ilk aldigim tekli olan metal yogunluklu ve daha saglam durmakta,olumlu,olumsuz
+SVC_wordchar,notr,olumlu,4623,Söylerken kulağa muhteşem geliyor .,notr,olumlu
+SVC_wordchar,notr,olumsuz,4455,Daha sonra filmi kimsenin görmemesi için bütün kopyalarını topladı .,notr,olumsuz
+SVC_wordchar,notr,olumsuz,5317,Dans Eder misin?,notr,olumsuz
+SVC_wordchar,notr,olumsuz,4503,Mauris sit amet eros.,olumsuz,olumsuz
+SVC_wordchar,notr,olumsuz,511,"In est risus, auctor sed, tristique in, tempus sit amet, sem.",notr,olumsuz
+SVC_wordchar,notr,olumsuz,5010,Bana söz ver!,notr,olumsuz
+SVC_wordchar,olumlu,notr,382,şehzade mustafanın ölümünde ağladı mı,olumlu,notr
+SVC_wordchar,olumlu,notr,1032,O üzgün değil .,notr,notr
+SVC_wordchar,olumlu,notr,1629,Madde çıkara dayalı bir ilişki yerine Galatasaray ı tercih et,olumlu,notr
+SVC_wordchar,olumlu,notr,4456,p- politik yapısını,olumlu,notr
+SVC_wordchar,olumlu,notr,4289,"Bütün hocalar onu lablarda ararken, scihubdan libgenden indirdiği kitap ve makalelerin çıktı satışından milyoner olmuştu; Karin Escobar ilk kazandığı paraları gösterirken (renklendirilmiş) 2020",olumlu,notr
+SVC_wordchar,olumlu,notr,4022,. internet hızlı,olumlu,notr
+SVC_wordchar,olumlu,notr,3586,güzel ürün .,olumlu,notr
+SVC_wordchar,olumlu,notr,3673,ve;,olumlu,notr
+SVC_wordchar,olumlu,notr,1234,İdealleştirme üzerine kurulan ilişkilerde tam doyum bulamamak ve hüsrana uğramak İdealleştirmeye dayanan ilişki çökmeye yatkındır sevilen nesnenin yerine sık sık bir başkasını geçirme zorunluluğu doğar çünkü hiçbiri beklentileri tam karşılayamıyordur Haset ve Şükran,olumsuz,notr
+SVC_wordchar,olumlu,notr,5924,Yasin in King Tayfası daima onun yanında,olumlu,notr
+SVC_wordchar,olumlu,olumsuz,2904,"Film daha gösterime girmedi ama millet oy vermiş, doğmamış çocuğa don biçmek diye buna denir =D",olumsuz,olumsuz
+SVC_wordchar,olumlu,olumsuz,512,ürünün son kullanım tarihi nedir ? 10 kg olduğundan tüketimi hızlı olmayacaktır.,olumsuz,olumsuz
+SVC_wordchar,olumlu,olumsuz,978,Bizi perişan etmekle kalmadınız kendinizi de rezil ettiniz. Bir çınar olan şu okulun itibarı ne halde bir bakın!,olumsuz,olumsuz
+SVC_wordchar,olumlu,olumsuz,4838,Kaybetmekten korktuğum ne varsa kaybettim ben Üzülmeni istemem ama mutlu olmanı da istemiyorum Kusurlarını gizleyen bir örtüdür güzellik,olumlu,olumsuz
+SVC_wordchar,olumlu,olumsuz,4171,Bu adamcağıza ne içirdiniz ki istikametini kaybetti,olumsuz,olumsuz
+SVC_wordchar,olumlu,olumsuz,3475,"cihaz çok çok küçük, ama emiş gücü fena değil, toz torbası çabuk doluyor ve çekim gücü azalıyor. sık sık temizlenmesi gerekiyor.",olumsuz,olumsuz
+SVC_wordchar,olumlu,olumsuz,2073,Hava çok berbat ya yok böyle sıcak tatile gidip geleyim hemen kış gelsin,olumsuz,olumsuz
+SVC_wordchar,olumlu,olumsuz,5185,selam ben artık bi konuda yardımınızı istemek durumundayım uzun zamandır karantina başından beri engelledikçe,olumsuz,olumsuz
+SVC_wordchar,olumlu,olumsuz,5361,18 yaşındayım izlerken gözlerimin dolduğu ilk filmdir kendisi,olumlu,olumsuz
+SVC_wordchar,olumlu,olumsuz,1417,fiyatı cabası. desktop için almıştım fakat o kadar küçük ki laptoplarda dahi kullanılılabilir.,olumsuz,olumsuz
+SVC_wordchar,olumsuz,notr,289,bu sarhoş kadın minik asferimize zarar vermeye kalkabilir,olumsuz,notr
+SVC_wordchar,olumsuz,notr,627,evet yapar o şerefiz ve hazan inanır ona,olumsuz,notr
+SVC_wordchar,olumsuz,notr,4497,bu dallama intihar videosu atmıştı zamanında dimi,olumsuz,notr
+SVC_wordchar,olumsuz,notr,1315,umarım amerikan askerleri bu kadar acemidir,olumsuz,notr
+SVC_wordchar,olumsuz,notr,1474,İki kelimeyle. ... . Güsel değildi .. !!!!,olumsuz,notr
+SVC_wordchar,olumsuz,notr,1463,boyut olarak küçük,olumsuz,notr
+SVC_wordchar,olumsuz,notr,5318,yazma ve okuma hızları beklediğim performansın çok altında çıktı.  bilgisayarın sistemine göre değerler çok değişiklik gösterebilmektedir,olumsuz,notr
+SVC_wordchar,olumsuz,olumlu,401,"filmin bence tek eksikliği kısa sürmesiydi,Musa bey müthiş oynamış yine.8/10",olumlu,olumlu
+SVC_wordchar,olumsuz,olumlu,5567,ön koltuklarda olanlar normal. ama onlarda inip biberkwn kayıyor. lastik dikmek lazim,olumsuz,olumlu
+SVC_wordchar,olumsuz,olumlu,2122,valla ürün yeni elime geçti biraz koku var birazda ince ama olsun fiyatına göre ekonomik bi ürün ben eski paspaslarımla beraber kullanıyom uzuın ömürlü olsun diye,olumlu,olumlu
+SVC_wordchar,olumsuz,olumlu,5430,bu fi̇yata bu kadar...,olumlu,olumlu
+SVC_wordchar,olumsuz,olumlu,3361,"yeni başladım kitaba daha çok başındayım..ağır ağır okumalı , bazen sıkılıyorum , bazen yoruyor..ama bulduğu iklemeler i kurduğu cümleler inanılmaz ... ileride daha da iyi olmasını umuyorum , çok büyük tavsiyelerle başladım , pes edip bırakmak da istemiyorum",olumlu,olumlu
+SVC_wordchar,olumsuz,olumlu,3120,shoun od the dead kadar eğlenceli olmasada yüzünüzde tebessüm bırakan bir film. oyunculuk iyiydi.,olumlu,olumlu
+SVC_wordchar,olumsuz,olumlu,615,acil durumlar için aldım.ucuz pratik ve kullanışlı bu fiyata çok iyi ama biraz küçük o kadar da olacak artık :) markası da güzel,olumlu,olumlu
+SVC_wordchar,olumsuz,olumlu,2447,o odada da yatma üşütürsünhödük ama düşünceli hödük,olumsuz,olumlu
+SVC_wordchar,olumsuz,olumlu,2314,i̇yi bir  üründü sorunsuz kullanıyorum..,olumlu,olumlu
+SVC_wordchar,olumsuz,olumlu,4103,hepsiburadanın hızlı servisi ve yurtiçi kargonun olaganüstü özverisi için tşkler. ürüne gelirsek; sapını tutarken bazen elektrik çarpıyor. temizlenmesi zor. agzı dar çünkü. geniş agızlı nıye yapmazlar şu aletleri. bunu tasarlayan mühendisler tasarımcılar hangi akla hizmet ediyor merak ediyorum dogrusu. biraz empati empati zor değil.,olumsuz,olumlu

@@ -188,33 +188,47 @@ Ailelerin en iyi modelleri hangi örneklerde birlikte doğru / yanlış (D = do�
 | BERTurk:Y, SVC_wordchar:Y | 183 | 0.030 |
 | BERTurk:Y, SVC_wordchar:D | 140 | 0.023 |
 
+Metin özelliğine göre hata oranı farkı (özellik var − yok; pozitif = o özellik hatayı artırıyor):
+
+| ozellik | n_var | BERTurk | SVC_wordchar |
+|---|---|---|---|
+| emoji | 6 | 0.113 | 0.093 |
+| harf_uzatma | 123 | 0.011 | 0.024 |
+| turkce_karakter_yok | 240 | 0.044 | 0.040 |
+| olumsuzluk | 1095 | 0.021 | 0.044 |
+| zitlik_baglaci | 1230 | 0.051 | 0.045 |
+| kisaltma_argo | 424 | 0.026 | 0.030 |
+| soru | 115 | 0.078 | 0.058 |
+| kisa_5_kelime | 673 | 0.016 | 0.014 |
+| uzun_30_kelime | 1170 | 0.015 | 0.028 |
+
 Hatalı örnekler (her karışıklık çiftinden 2; tamamı `results/karsilastirma/hata_ornekleri_tum_test.csv`):
 
 | model | gercek | tahmin | text |
 |---|---|---|---|
-| BERTurk | notr | olumlu | nan |
-| BERTurk | notr | olumlu | nan |
-| BERTurk | notr | olumsuz | nan |
-| BERTurk | notr | olumsuz | nan |
-| BERTurk | olumlu | notr | nan |
-| BERTurk | olumlu | notr | nan |
-| BERTurk | olumlu | olumsuz | nan |
-| BERTurk | olumlu | olumsuz | nan |
-| BERTurk | olumsuz | notr | nan |
-| BERTurk | olumsuz | notr | nan |
-| BERTurk | olumsuz | olumlu | nan |
-| BERTurk | olumsuz | olumlu | nan |
-| SVC_wordchar | notr | olumlu | nan |
-| SVC_wordchar | notr | olumsuz | nan |
-| SVC_wordchar | notr | olumsuz | nan |
-| SVC_wordchar | olumlu | notr | nan |
-| SVC_wordchar | olumlu | notr | nan |
-| SVC_wordchar | olumlu | olumsuz | nan |
-| SVC_wordchar | olumlu | olumsuz | nan |
-| SVC_wordchar | olumsuz | notr | nan |
-| SVC_wordchar | olumsuz | notr | nan |
-| SVC_wordchar | olumsuz | olumlu | nan |
-| SVC_wordchar | olumsuz | olumlu | nan |
+| BERTurk | notr | olumlu | İstasyon bizim elimizde . |
+| BERTurk | notr | olumlu | Bir müzik video ilk tek Disney Channel prömiyeri ve Haydi Atla! |
+| BERTurk | notr | olumsuz | Aynan kendava sas ayla sürler olduğu teldi Teklim allebi ödedi |
+| BERTurk | notr | olumsuz | Mauris sit amet eros. |
+| BERTurk | olumlu | notr | O üzgün değil . |
+| BERTurk | olumlu | notr | Türkiye'nin Gündemi |
+| BERTurk | olumlu | olumsuz | Hayatta ödenmesi en zor bedelin faizi sahipleri çocukları küçükken iyi eğitmeden kötü yanlarını törpülemeden hayata hazı |
+| BERTurk | olumlu | olumsuz | fena değil, çok bişey beklemeyin kutuda kulaklık çıkmıyor. hafıza ve rem yeterli bu fiyata da ancak bu alınabilir. orta  |
+| BERTurk | olumsuz | notr | Tam baskı yapamıyor, meyveleri yarım sıkıyor. Alt haznenin yanlarından meyve suyu kaçıyor. |
+| BERTurk | olumsuz | notr | 1. kalite plastik aksam ve profilden üretilmiştir. |
+| BERTurk | olumsuz | olumlu | ben bunuhala yaşıyorum alın sizde yaşayın görün ^^ |
+| BERTurk | olumsuz | olumlu | merhaba arkadaşlar.ben ürünü bir tanıdığıma hediye olarak aldım.nasıl kokusu bilmiyorum ve bu yönde yorum yazmam yalnış  |
+| SVC_wordchar | notr | olumlu | Söylerken kulağa muhteşem geliyor . |
+| SVC_wordchar | notr | olumsuz | Daha sonra filmi kimsenin görmemesi için bütün kopyalarını topladı . |
+| SVC_wordchar | notr | olumsuz | Dans Eder misin? |
+| SVC_wordchar | olumlu | notr | şehzade mustafanın ölümünde ağladı mı |
+| SVC_wordchar | olumlu | notr | O üzgün değil . |
+| SVC_wordchar | olumlu | olumsuz | Film daha gösterime girmedi ama millet oy vermiş, doğmamış çocuğa don biçmek diye buna denir =D |
+| SVC_wordchar | olumlu | olumsuz | ürünün son kullanım tarihi nedir ? 10 kg olduğundan tüketimi hızlı olmayacaktır. |
+| SVC_wordchar | olumsuz | notr | bu sarhoş kadın minik asferimize zarar vermeye kalkabilir |
+| SVC_wordchar | olumsuz | notr | evet yapar o şerefiz ve hazan inanır ona |
+| SVC_wordchar | olumsuz | olumlu | filmin bence tek eksikliği kısa sürmesiydi,Musa bey müthiş oynamış yine.8/10 |
+| SVC_wordchar | olumsuz | olumlu | ön koltuklarda olanlar normal. ama onlarda inip biberkwn kayıyor. lastik dikmek lazim |
 
 ## 5c. Hata analizi: LLM alt kümesi
 
@@ -233,36 +247,49 @@ Ailelerin en iyi modelleri hangi örneklerde birlikte doğru / yanlış (D = do�
 | BERTurk:Y, SVC_char:Y, LLM_few:D | 6 | 0.010 |
 | BERTurk:Y, SVC_char:D, LLM_few:Y | 6 | 0.010 |
 
+Metin özelliğine göre hata oranı farkı (özellik var − yok; pozitif = o özellik hatayı artırıyor):
+
+| ozellik | n_var | BERTurk | SVC_char | LLM_few |
+|---|---|---|---|---|
+| harf_uzatma | 11 | -0.059 | -0.076 | -0.098 |
+| turkce_karakter_yok | 25 | 0.190 | 0.214 | 0.150 |
+| olumsuzluk | 109 | -0.026 | -0.013 | -0.051 |
+| zitlik_baglaci | 115 | 0.003 | -0.007 | 0.020 |
+| kisaltma_argo | 58 | -0.007 | 0.031 | -0.069 |
+| soru | 7 | 0.375 | 0.213 | 0.191 |
+| kisa_5_kelime | 68 | 0.034 | 0.065 | 0.073 |
+| uzun_30_kelime | 112 | -0.028 | -0.026 | -0.031 |
+
 Hatalı örnekler (her karışıklık çiftinden 2; tamamı `results/karsilastirma/hata_ornekleri_llm_alt.csv`):
 
 | model | gercek | tahmin | text |
 |---|---|---|---|
-| BERTurk | notr | olumsuz | nan |
-| BERTurk | notr | olumsuz | nan |
-| BERTurk | olumlu | notr | nan |
-| BERTurk | olumlu | olumsuz | nan |
-| BERTurk | olumlu | olumsuz | nan |
-| BERTurk | olumsuz | olumlu | nan |
-| BERTurk | olumsuz | olumlu | nan |
-| SVC_char | notr | olumsuz | nan |
-| SVC_char | notr | olumsuz | nan |
-| SVC_char | olumlu | olumsuz | nan |
-| SVC_char | olumlu | olumsuz | nan |
-| SVC_char | olumsuz | notr | nan |
-| SVC_char | olumsuz | olumlu | nan |
-| SVC_char | olumsuz | olumlu | nan |
-| LLM_few | notr | olumlu | nan |
-| LLM_few | notr | olumlu | nan |
-| LLM_few | notr | olumsuz | nan |
-| LLM_few | notr | olumsuz | nan |
-| LLM_few | olumlu | notr | nan |
-| LLM_few | olumlu | notr | nan |
-| LLM_few | olumlu | olumsuz | nan |
-| LLM_few | olumlu | olumsuz | nan |
-| LLM_few | olumsuz | notr | nan |
-| LLM_few | olumsuz | notr | nan |
-| LLM_few | olumsuz | olumlu | nan |
-| LLM_few | olumsuz | olumlu | nan |
+| BERTurk | notr | olumsuz | Pembe dizi |
+| BERTurk | notr | olumsuz | Aynan kendava sas ayla sürler olduğu teldi Teklim allebi ödedi |
+| BERTurk | olumlu | notr | Türkiye'nin Gündemi |
+| BERTurk | olumlu | olumsuz | keşke 3d si de olsaydı. |
+| BERTurk | olumlu | olumsuz | azman gibi bir adamdı game of thronestaki mountain |
+| BERTurk | olumsuz | olumlu | ürün orjinal ama eskisi ile arasında çok fazla bir fark yoktur. |
+| BERTurk | olumsuz | olumlu | ürün on numara. tek sikintisi daha once acilmis kutuda geliyor ve 3 gun sonra bozuluyor. paraniz coksa hic dusunmeden al |
+| SVC_char | notr | olumsuz | Judas Priest farklıydı! |
+| SVC_char | notr | olumsuz | Aynan kendava sas ayla sürler olduğu teldi Teklim allebi ödedi |
+| SVC_char | olumlu | olumsuz | ağırlıklar çok kısa sürede geldi fakat ağırlıkları açtığımda üzerinde yağa benzeyen bi sıvı vardı ve ben buna bi mana ve |
+| SVC_char | olumlu | olumsuz | Öpüşecek birilerini aramadık hani Bizim için ölsün de demedik Az bir şey sevsin üstünü biz tamamlardık |
+| SVC_char | olumsuz | notr | ayrıca artık mobilya ustası oldum sayılır dükkan açmaya karar verdim ?? |
+| SVC_char | olumsuz | olumlu | beklediğimden ince geldi, tartıya takarken kağıt sıkıştırdk öyle oldu |
+| SVC_char | olumsuz | olumlu | fazla özelliği yok |
+| LLM_few | notr | olumlu | Judas Priest farklıydı! |
+| LLM_few | notr | olumlu | Halk onu büyük bir sevinç ve övgüyle karşılar . |
+| LLM_few | notr | olumsuz | Ayrıca kitaptaki bilimsel içeriğin "gülünç derecede yetersiz" olduğunu belirtti . |
+| LLM_few | notr | olumsuz | Ancak Çince ve Japonca karışık bir şekilde yazıldığı için yeterince açıklayıcı ve anlaşılır değildir . |
+| LLM_few | olumlu | notr | şahsi̇ araciniz i̇çi̇n aliyor ve kaba temi̇zli̇k yapmak i̇çi̇n kullaniyor olacaksaniz ücreti̇ne göre bu ci̇haz çok uygun |
+| LLM_few | olumlu | notr | Öpüşecek birilerini aramadık hani Bizim için ölsün de demedik Az bir şey sevsin üstünü biz tamamlardık |
+| LLM_few | olumlu | olumsuz | Benim gözlemlediğim kadarıyla ne zaman bir kadın cinayete kurban gitse muhafazakar kesim hemen Kadın haksızdır kesin kad |
+| LLM_few | olumlu | olumsuz | ancak vakumlardan öyle fazla bir performans bekleyerek almayın. ya da ufak havlular dışında fazla zorlamayın, düşebiliyo |
+| LLM_few | olumsuz | notr | Şizofren misin |
+| LLM_few | olumsuz | notr | ürün orjinal ama eskisi ile arasında çok fazla bir fark yoktur. |
+| LLM_few | olumsuz | olumlu | öncelikle şunu söyleyeyim uzun zamandır böyle bir film izlemedim. gerçek bir drama, film müzikleri mükemmel, sizi filmin |
+| LLM_few | olumsuz | olumlu | henüz deneme fırsatım olmadı ama rengi çok tatli |
 
 ## 6. Gürültü dayanıklılığı
 
@@ -279,6 +306,44 @@ Temiz sonuca göre Macro-F1 düşüşü (pozitif = kötüleşme). `drop_emoji`, 
 | LLM_few | -0.000 | -0.000 | nan | -0.007 | 0.006 | -0.008 | -0.008 | -0.000 | -0.003 | 0.006 |
 
 ![Gürültü karşılaştırması](../results/karsilastirma/gurultu_karsilastirma.png)
+
+## 7. İroni testi (30 eşleştirilmiş çift)
+
+`fark_samimi_eksi_ironik` büyüdükçe model yüzeydeki olumlu kelimelere daha çok dayanıyor demektir.
+
+| model | dogruluk_samimi | dogruluk_ironik | fark_samimi_eksi_ironik | ironikte_olumlu_orani | cift_ikisi_dogru |
+|---|---|---|---|---|---|
+| BNB_word | 0.467 | 0.000 | 0.467 | 0.433 | 0.000 |
+| MNB_word | 0.833 | 0.333 | 0.500 | 0.600 | 0.200 |
+| SVC_char | 0.933 | 0.233 | 0.700 | 0.767 | 0.167 |
+| SVC_word | 0.700 | 0.233 | 0.467 | 0.433 | 0.167 |
+| SVC_wordchar | 0.900 | 0.300 | 0.600 | 0.700 | 0.233 |
+| LLM_zero | 0.967 | 1.000 | -0.033 | 0.000 | 0.967 |
+| LLM_few | 1.000 | 1.000 | 0.000 | 0.000 | 1.000 |
+
+![İroni testi](../results/ironi/ironi.png)
+
+Hata türleri: `yuzey_olumlu` ironik cümleye olumlu (övgü kelimelerine kanma), `notr_kacis` nötr deme, `asiri_olumsuz` samimi cümleye olumsuz.
+
+| model | aile | yuzey_olumlu | notr_kacis | asiri_olumsuz | toplam_hata |
+|---|---|---|---|---|---|
+| BNB_word | klasik | 13 | 33 | 0 | 46 |
+| MNB_word | klasik | 18 | 3 | 4 | 25 |
+| SVC_char | klasik | 23 | 0 | 2 | 25 |
+| SVC_word | klasik | 13 | 17 | 2 | 32 |
+| SVC_wordchar | klasik | 21 | 0 | 3 | 24 |
+| LLM_zero | llm | 0 | 0 | 1 | 1 |
+| LLM_few | llm | 0 | 0 | 0 | 0 |
+
+En çok modelin yanıldığı cümleler:
+
+| text | label | yanilan_model_sayisi |
+|---|---|---|
+| Harika, kargo yine üç hafta gecikti, teşekkürler 👏 | olumsuz | 5 |
+| Ne güzel, telefon iki günde bozuldu 🙃 | olumsuz | 5 |
+| Süper hizmet, müşteri hizmetleri 45 dakikadır beni beklemede tutuyor | olumsuz | 5 |
+| Tebrikler, faturama yine habersiz ek ücret eklemişsiniz | olumsuz | 5 |
+| Çok teşekkürler, şarj aleti ilk gün yandı | olumsuz | 5 |
 
 ## 8. Ek görev: TTC-3600 konu sınıflandırma
 
