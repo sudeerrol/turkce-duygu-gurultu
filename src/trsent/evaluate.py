@@ -12,7 +12,8 @@ from .data import LABELS
 
 
 def metrics(y_true, y_pred, labels=LABELS) -> dict:
-    p, r, f, s = precision_recall_fscore_support(y_true, y_pred, labels=labels, zero_division=0)
+    p, r, f, s = precision_recall_fscore_support(y_true, y_pred, labels=labels, average=None,
+                                                  zero_division=0)
     out = {"macro_f1": f1_score(y_true, y_pred, average="macro", labels=labels, zero_division=0),
            "micro_f1": f1_score(y_true, y_pred, average="micro", labels=labels, zero_division=0)}
     for i, l in enumerate(labels):
@@ -78,4 +79,7 @@ def plot_confusion(y_true, y_pred, title="", ax=None, labels=LABELS, normalize="
     ConfusionMatrixDisplay(cm, display_labels=labels).plot(ax=ax, colorbar=False, values_format=".2f",
                                                            cmap="Blues")
     ax.set_title(title, fontsize=10)
+    ax.set_xlabel("Tahmin"); ax.set_ylabel("Gerçek")
+    if len(labels) > 3:
+        ax.tick_params(axis="x", labelrotation=35)
     return ax

@@ -11,6 +11,8 @@ import re
 
 import emoji
 
+from .preprocess import tr_lower
+
 # Türkçe Q klavyede komşu tuşlar (küçük harf)
 _ROWS = ["qwertyuıopğü", "asdfghjklşi", "zxcvbnmöç"]
 KEYBOARD_NEIGHBORS: dict[str, str] = {}
@@ -84,6 +86,68 @@ def drop_emoji(text: str, rate: float = 1.0, rng: random.Random | None = None) -
     return re.sub(r"\s+", " ", emoji.replace_emoji(text, replace=" ")).strip()
 
 
+# Sosyal medyada yaygın kısaltma / argo yazımlar (küçük harf anahtarlar)
+SLANG_WORDS = {
+    "teşekkürler": "tşk", "teşekkür": "tşk", "tamam": "tmm", "değil": "diil",
+    "bir": "bi", "birşey": "bişey", "merhaba": "mrb", "selam": "slm",
+    "nasılsın": "nslsn", "lazım": "lzm", "falan": "flan", "evet": "evt",
+    "gibi": "gbi", "yani": "yni", "bence": "bnce", "herkes": "herkez",
+    "güzel": "gzl", "çok": "çk", "kardeşim": "krdşm", "arkadaş": "arkdş",
+    "şimdi": "şmdi", "ben": "bn", "sen": "sn", "hiç": "hç", "olsun": "olsn",
+    "kesinlikle": "kesin", "mesela": "msl", "neyse": "nyse",
+    "geliyor": "geliyo", "değilim": "diilim", "kendine": "kendne",
+}
+# -yorum -> -yom ("biliyorum" -> "biliyom"); uzundan kısaya denenir
+_SLANG_SUFFIXES = [
+    ("yorsunuz", "yonuz"), ("yorsun", "yon"), ("yorum", "yom"),
+    ("yoruz", "yoz"), ("yorlar", "yolar"), ("yor", "yo"),
+]
+# "bir şey" -> "birşey", "geldin mi" -> "geldinmi" (soru eki bitişik yazımı)
+_SLANG_JOIN_RE = re.compile(
+    r"\b(bir) (şey)\b|\b(\w{2,}) (m[ıiuü](?:s[ıiuü]n|y[ıiuü]m|s[ıiuü]n[ıiuü]z)?)\b",
+    re.IGNORECASE,
+)
+
+
+def _tr_upper(s: str) -> str:
+    return s.replace("i", "İ").replace("ı", "I").upper()
+
+
+def _match_case(src: str, out: str) -> str:
+    if len(src) > 1 and src.isupper():
+        return _tr_upper(out)
+    if src[:1].isupper():
+        return _tr_upper(out[:1]) + out[1:]
+    return out
+
+
+def _slang_word(w: str, rng: random.Random | None = None) -> str:
+    low = tr_lower(w)
+    if low in SLANG_WORDS:
+        return _match_case(w, SLANG_WORDS[low])
+    for old, new in _SLANG_SUFFIXES:
+        if low.endswith(old) and len(low) > len(old) + 1:
+            return _match_case(w, low[: -len(old)] + new)
+    return w
+
+
+def slang(text: str, rate: float = 0.5, rng: random.Random | None = None) -> str:
+    """Argo / kısaltma: 'teşekkürler' -> 'tşk', 'tamam' -> 'tmm',
+    'biliyorum' -> 'biliyom', 'geldin mi' -> 'geldinmi'.
+
+    Kurala uymayan kelimeler değişmez; bu yüzden gerçek bozulma oranı `rate`
+    değerinden düşüktür."""
+    rng = rng or random.Random(0)
+
+    def join(m):
+        if rng.random() >= rate:
+            return m.group(0)
+        return m.group(0).replace(" ", "")
+
+    text = _SLANG_JOIN_RE.sub(join, text)
+    return _map_words(text, rate, rng, _slang_word, min_len=3)
+
+
 def has_emoji(text: str) -> bool:
     return emoji.emoji_count(text) > 0
 
@@ -93,6 +157,7 @@ CORRUPTIONS = {
     "asciify": asciify,
     "elongate": elongate,
     "drop_emoji": drop_emoji,
+    "slang": slang,
 }
 
 
@@ -108,4 +173,5 @@ NOISE_GRID = [
     ("asciify", 0.5), ("asciify", 1.0),
     ("elongate", 0.2), ("elongate", 0.4),
     ("drop_emoji", 1.0),
+    ("slang", 0.5), ("slang", 1.0),
 ]

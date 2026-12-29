@@ -1,7 +1,7 @@
 import random
 
 from trsent.preprocess import PreprocessConfig, preprocess, split_hashtag, tr_lower
-from trsent.noise import asciify, corrupt_texts, drop_emoji, elongate, typo
+from trsent.noise import NOISE_GRID, asciify, corrupt_texts, drop_emoji, elongate, slang, typo
 
 
 def test_tr_lower():
@@ -44,3 +44,17 @@ def test_elongate_and_drop_emoji():
     assert len(out) > len("harika")
     assert drop_emoji("süper 😍 ürün") == "süper ürün"
     assert typo("ab", 1.0) is not None
+
+
+def test_slang_rules_and_case():
+    out = slang("Teşekkürler, TAMAM değil bence; geldin mi? Bir şey biliyorum", 1.0)
+    assert out == "Tşk, TMM diil bnce; geldinmi? Bişey biliyom"
+    # kurala uymayan kelime aynen kalır, rate=0 hiçbir şeyi değiştirmez
+    assert slang("kargo hızlı", 1.0) == "kargo hızlı"
+    assert slang("tamam değil", 0.0) == "tamam değil"
+
+
+def test_slang_in_grid_and_deterministic():
+    assert ("slang", 1.0) in NOISE_GRID
+    texts = ["merhaba nasılsın kardeşim çok güzel"] * 3
+    assert corrupt_texts(texts, "slang", 0.5) == corrupt_texts(texts, "slang", 0.5)
